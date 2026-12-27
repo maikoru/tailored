@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <!-- .NET versions the library and tests target. Building net11.0 requires the .NET 11 SDK (see global.json). -->
+    <TargetNetVersions>net10.0;net11.0</TargetNetVersions>
+
+    <Authors>MaiKoru contributors</Authors>
+    <Copyright>Copyright (c) 2026 MaiKoru contributors</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Maikoru/Tailored</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Maikoru/Tailored</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- Shared build settings live in the vendored preset copy: analyzers,
+       MinVer, Source Link and the formatter gate are stated there with their
+       reasons, and docs/PRESET.md maps them to their gates. -->
+  <Import Project="preset/build/Preset.Build.props" />
+</Project>

@@ -1,0 +1,92 @@
+{
+  "repository": "Maikoru/dotnet-library-preset",
+  "ref": "303fe00eea1e5db9d0e3decb6ee7dde8b857a1eb",
+  "managed": [
+    {
+      "path": "preset/build/Preset.Build.props",
+      "mode": "exact"
+    },
+    {
+      "path": "preset/build/Preset.PackageVersions.props",
+      "mode": "exact"
+    },
+    {
+      "path": "preset/scripts/verify.ps1",
+      "mode": "exact"
+    },
+    {
+      "path": "preset/scripts/update-preset.ps1",
+      "mode": "exact"
+    },
+    {
+      "path": "docs/PRESET.md",
+      "mode": "exact"
+    },
+    {
+      "path": ".editorconfig",
+      "mode": "prefix",
+      "repoSectionMarker": "# --- repo rules ---"
+    },
+    {
+      "path": ".csharpierrc.json",
+      "mode": "exact"
+    },
+    {
+      "path": ".config/dotnet-tools.json",
+      "mode": "exact"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "exact"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "exact"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "mode": "exact"
+    },
+    {
+      "path": "Directory.Build.props",
+      "mode": "import-and-keep-identity"
+    },
+    {
+      "path": "verify.ps1",
+      "mode": "exact"
+    },
+    {
+      "path": ".github/workflows/ci-light.yml",
+      "mode": "exact",
+      "params": {
+        "OS": "windows-latest",
+        "TEST_CMD": "dotnet test -c Release --no-build"
+      }
+    },
+    {
+      "path": ".github/workflows/ci-full.yml",
+      "mode": "exact",
+      "params": {
+        "OS": "windows-latest",
+        "TEST_CMD": "dotnet test -c Release --no-build",
+        "PACK_CMD": "dotnet pack -c Release --no-build -o artifacts"
+      }
+    },
+    {
+      "path": ".github/workflows/preset-check.yml",
+      "mode": "exact",
+      "params": {
+        "OS": "windows-latest"
+      }
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "mode": "exact",
+      "params": {
+        "OS": "windows-latest",
+        "RELEASE_ENV": "release",
+        "NUGET_ACCOUNT_VAR": "NUGET_ACCOUNT"
+      }
+    }
+  ]
+}

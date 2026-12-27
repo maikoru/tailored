@@ -1,0 +1,24 @@
+<Project>
+  <!-- Shared analyzer/tool versions come from the vendored preset copy,
+       imported before any item so CPM sees them first. -->
+  <Import Project="preset/build/Preset.PackageVersions.props" />
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Tailored.Analyzers -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+    <!-- Tailored.DependencyInjection -->
+    <PackageVersion
+      Include="Microsoft.Extensions.DependencyInjection.Abstractions"
+      Version="11.0.1"
+    />
+    <!-- Test dependencies -->
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="TUnit" Version="1.95.1" />
+    <!-- Benchmark dependencies -->
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+*.binlog
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# IDE and editor state
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.DotSettings.user
+
+# Benchmark output
+BenchmarkDotNet.Artifacts/
+
+# Coverage output
+coverage*.xml
+coverage*.json
+*.opencover.xml
+
+# Node (port tools only)
+node_modules/
+
+# OS noise
+.DS_Store
+*.swp
+Thumbs.db
+
+# SDD session scratch (tooling, not project content)
+.superpowers/
