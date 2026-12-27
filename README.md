@@ -28,6 +28,24 @@ C# and verified against upstream's own test suite. The API is not a port: instea
 Three packages: `Tailored` (dependency-free core), `Tailored.DependencyInjection` (`AddTailored`)
 and `Tailored.Analyzers` (compile-time warnings about ambiguous class strings).
 
+## Supported versions
+
+| Tailored | tailwind-merge | Tailwind CSS | .NET |
+|---|---|---|---|
+| current (pre-1.0) | 3.7.1 | v4 | net10.0, net11.0 |
+
+Tailwind CSS v3 is not supported: its config lives on upstream's older tailwind-merge line.
+The tracked upstream version is named in `CHANGELOG.md` per release.
+
+## Documentation
+
+- [What is it for](docs/what-is-it-for.md) — the component override problem, solved
+- [Features](docs/features.md) — merging rules with examples
+- [Configuration](docs/configuration.md) — extension model, themes, prefix, DI
+- [API reference](docs/api-reference.md) — every public type and member
+- [Limitations](docs/limitations.md) — behavior inherited from tailwind-merge
+- [Component libraries](docs/component-library.md) — registering a utility family and testing it
+
 ## ClassBuilder
 
 A component has its own classes and accepts the consumer's through a `Class` parameter.
@@ -266,7 +284,7 @@ Targets `net10.0` and `net11.0` (`TargetNetVersions` in `Directory.Build.props`;
 in `Directory.Packages.props`); building needs the .NET 11 SDK. Debug builds target `net10.0`
 only, Release and CI both. Versions come from git tags via
 [MinVer](https://github.com/adamralph/minver). Tests use [TUnit](https://tunit.dev) on
-Microsoft.Testing.Platform - 630 cases per target framework, including the 479 extracted upstream
+Microsoft.Testing.Platform - 638 cases per target framework, including the 479 extracted upstream
 assertions. Formatting is owned by [CSharpier](https://csharpier.com); Release and CI builds
 check it.
 
