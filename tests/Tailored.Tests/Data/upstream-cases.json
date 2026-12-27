@@ -1,0 +1,3369 @@
+[
+  {
+    "name": "arbitrary-properties:6",
+    "args": [
+      "[paint-order:markers] [paint-order:normal]"
+    ],
+    "expected": "[paint-order:normal]"
+  },
+  {
+    "name": "arbitrary-properties:13",
+    "args": [
+      "[paint-order:markers] hover:[paint-order:normal]"
+    ],
+    "expected": "[paint-order:markers] hover:[paint-order:normal]"
+  },
+  {
+    "name": "arbitrary-properties:16",
+    "args": [
+      "hover:[paint-order:markers] hover:[paint-order:normal]"
+    ],
+    "expected": "hover:[paint-order:normal]"
+  },
+  {
+    "name": "arbitrary-properties:19",
+    "args": [
+      "hover:focus:[paint-order:markers] focus:hover:[paint-order:normal]"
+    ],
+    "expected": "focus:hover:[paint-order:normal]"
+  },
+  {
+    "name": "arbitrary-properties:25",
+    "args": [
+      "bg-[#B91C1C] bg-radial-[at_50%_75%] bg-radial-[at_25%_25%]"
+    ],
+    "expected": "bg-[#B91C1C] bg-radial-[at_25%_25%]"
+  },
+  {
+    "name": "arbitrary-properties:31",
+    "args": [
+      "[-unknown-prop:::123:::] [-unknown-prop:url(https://hi.com)]"
+    ],
+    "expected": "[-unknown-prop:url(https://hi.com)]"
+  },
+  {
+    "name": "arbitrary-properties:37",
+    "args": [
+      "![some:prop] [some:other]"
+    ],
+    "expected": "![some:prop] [some:other]"
+  },
+  {
+    "name": "arbitrary-properties:38",
+    "args": [
+      "![some:prop] [some:other] [some:one] ![some:another]"
+    ],
+    "expected": "[some:one] ![some:another]"
+  },
+  {
+    "name": "arbitrary-values:6",
+    "args": [
+      "m-[2px] m-[10px]"
+    ],
+    "expected": "m-[10px]"
+  },
+  {
+    "name": "arbitrary-values:15",
+    "args": [
+      "z-20 z-[99]"
+    ],
+    "expected": "z-[99]"
+  },
+  {
+    "name": "arbitrary-values:16",
+    "args": [
+      "my-[2px] m-[10rem]"
+    ],
+    "expected": "m-[10rem]"
+  },
+  {
+    "name": "arbitrary-values:17",
+    "args": [
+      "cursor-pointer cursor-[grab]"
+    ],
+    "expected": "cursor-[grab]"
+  },
+  {
+    "name": "arbitrary-values:18",
+    "args": [
+      "m-[2px] m-[calc(100%-var(--arbitrary))]"
+    ],
+    "expected": "m-[calc(100%-var(--arbitrary))]"
+  },
+  {
+    "name": "arbitrary-values:21",
+    "args": [
+      "m-[2px] m-[length:var(--mystery-var)]"
+    ],
+    "expected": "m-[length:var(--mystery-var)]"
+  },
+  {
+    "name": "arbitrary-values:22",
+    "args": [
+      "opacity-10 opacity-[0.025]"
+    ],
+    "expected": "opacity-[0.025]"
+  },
+  {
+    "name": "arbitrary-values:23",
+    "args": [
+      "scale-75 scale-[1.7]"
+    ],
+    "expected": "scale-[1.7]"
+  },
+  {
+    "name": "arbitrary-values:24",
+    "args": [
+      "brightness-90 brightness-[1.75]"
+    ],
+    "expected": "brightness-[1.75]"
+  },
+  {
+    "name": "arbitrary-values:27",
+    "args": [
+      "min-h-[0.5px] min-h-[0]"
+    ],
+    "expected": "min-h-[0]"
+  },
+  {
+    "name": "arbitrary-values:28",
+    "args": [
+      "text-[0.5px] text-[color:0]"
+    ],
+    "expected": "text-[0.5px] text-[color:0]"
+  },
+  {
+    "name": "arbitrary-values:29",
+    "args": [
+      "text-[0.5px] text-(--my-0)"
+    ],
+    "expected": "text-[0.5px] text-(--my-0)"
+  },
+  {
+    "name": "arbitrary-values:33",
+    "args": [
+      "text-[1Q] text-red-500"
+    ],
+    "expected": "text-[1Q] text-red-500"
+  },
+  {
+    "name": "arbitrary-values:34",
+    "args": [
+      "text-red-500 text-[1Q]"
+    ],
+    "expected": "text-red-500 text-[1Q]"
+  },
+  {
+    "name": "arbitrary-values:35",
+    "args": [
+      "text-[1Q] text-lg"
+    ],
+    "expected": "text-lg"
+  },
+  {
+    "name": "arbitrary-values:36",
+    "args": [
+      "text-lg text-[1Q]"
+    ],
+    "expected": "text-[1Q]"
+  },
+  {
+    "name": "arbitrary-values:37",
+    "args": [
+      "border-[1Q] border-red-500"
+    ],
+    "expected": "border-[1Q] border-red-500"
+  },
+  {
+    "name": "arbitrary-values:38",
+    "args": [
+      "outline-[1Q] outline-red-500"
+    ],
+    "expected": "outline-[1Q] outline-red-500"
+  },
+  {
+    "name": "arbitrary-values:42",
+    "args": [
+      "border-[--spacing(4)] border-transparent"
+    ],
+    "expected": "border-[--spacing(4)] border-transparent"
+  },
+  {
+    "name": "arbitrary-values:45",
+    "args": [
+      "border-[--spacing(4)] border-2"
+    ],
+    "expected": "border-2"
+  },
+  {
+    "name": "arbitrary-values:46",
+    "args": [
+      "border-y-[--spacing(4)] border-y-transparent"
+    ],
+    "expected": "border-y-[--spacing(4)] border-y-transparent"
+  },
+  {
+    "name": "arbitrary-values:49",
+    "args": [
+      "text-[--spacing(4)] text-red-500"
+    ],
+    "expected": "text-[--spacing(4)] text-red-500"
+  },
+  {
+    "name": "arbitrary-values:50",
+    "args": [
+      "text-[--spacing(4)] text-lg"
+    ],
+    "expected": "text-lg"
+  },
+  {
+    "name": "arbitrary-values:51",
+    "args": [
+      "outline-[--spacing(1)] outline-red-500"
+    ],
+    "expected": "outline-[--spacing(1)] outline-red-500"
+  },
+  {
+    "name": "arbitrary-values:57",
+    "args": [
+      "hover:m-[2px] hover:m-[length:var(--c)]"
+    ],
+    "expected": "hover:m-[length:var(--c)]"
+  },
+  {
+    "name": "arbitrary-values:58",
+    "args": [
+      "hover:focus:m-[2px] focus:hover:m-[length:var(--c)]"
+    ],
+    "expected": "focus:hover:m-[length:var(--c)]"
+  },
+  {
+    "name": "arbitrary-values:61",
+    "args": [
+      "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))]"
+    ],
+    "expected": "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))]"
+  },
+  {
+    "name": "arbitrary-values:64",
+    "args": [
+      "border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-b"
+    ],
+    "expected": "border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-b"
+  },
+  {
+    "name": "arbitrary-values:84",
+    "args": [
+      "grid-rows-[1fr,auto] grid-rows-2"
+    ],
+    "expected": "grid-rows-2"
+  },
+  {
+    "name": "arbitrary-values:85",
+    "args": [
+      "grid-rows-[repeat(20,minmax(0,1fr))] grid-rows-3"
+    ],
+    "expected": "grid-rows-3"
+  },
+  {
+    "name": "arbitrary-values:86",
+    "args": [
+      "line-clamp-[calc(var(--characters)/100)] line-clamp-3"
+    ],
+    "expected": "line-clamp-3"
+  },
+  {
+    "name": "arbitrary-values:87",
+    "args": [
+      "line-clamp-2 line-clamp-[var(--lines)]"
+    ],
+    "expected": "line-clamp-[var(--lines)]"
+  },
+  {
+    "name": "arbitrary-values:91",
+    "args": [
+      "mt-2 mt-[calc(theme(fontSize.4xl)/1.125)]"
+    ],
+    "expected": "mt-[calc(theme(fontSize.4xl)/1.125)]"
+  },
+  {
+    "name": "arbitrary-values:94",
+    "args": [
+      "p-2 p-[calc(theme(fontSize.4xl)/1.125)_10px]"
+    ],
+    "expected": "p-[calc(theme(fontSize.4xl)/1.125)_10px]"
+  },
+  {
+    "name": "arbitrary-values:97",
+    "args": [
+      "mt-2 mt-[length:theme(someScale.someValue)]"
+    ],
+    "expected": "mt-[length:theme(someScale.someValue)]"
+  },
+  {
+    "name": "arbitrary-values:100",
+    "args": [
+      "mt-2 mt-[theme(someScale.someValue)]"
+    ],
+    "expected": "mt-[theme(someScale.someValue)]"
+  },
+  {
+    "name": "arbitrary-values:101",
+    "args": [
+      "text-2xl text-[length:theme(someScale.someValue)]"
+    ],
+    "expected": "text-[length:theme(someScale.someValue)]"
+  },
+  {
+    "name": "arbitrary-values:104",
+    "args": [
+      "text-2xl text-[calc(theme(fontSize.4xl)/1.125)]"
+    ],
+    "expected": "text-[calc(theme(fontSize.4xl)/1.125)]"
+  },
+  {
+    "name": "arbitrary-values:118",
+    "args": [
+      "font-[400] font-[600]"
+    ],
+    "expected": "font-[600]"
+  },
+  {
+    "name": "arbitrary-values:119",
+    "args": [
+      "font-[var(--a)] font-[var(--b)]"
+    ],
+    "expected": "font-[var(--b)]"
+  },
+  {
+    "name": "arbitrary-values:120",
+    "args": [
+      "font-[weight:var(--a)] font-[var(--b)]"
+    ],
+    "expected": "font-[var(--b)]"
+  },
+  {
+    "name": "arbitrary-values:121",
+    "args": [
+      "font-[400] font-[weight:var(--b)]"
+    ],
+    "expected": "font-[weight:var(--b)]"
+  },
+  {
+    "name": "arbitrary-values:122",
+    "args": [
+      "font-[weight:var(--a)] font-[weight:var(--b)]"
+    ],
+    "expected": "font-[weight:var(--b)]"
+  },
+  {
+    "name": "arbitrary-values:123",
+    "args": [
+      "font-[family-name:var(--a)] font-[var(--b)]"
+    ],
+    "expected": "font-[family-name:var(--a)] font-[var(--b)]"
+  },
+  {
+    "name": "arbitrary-values:129",
+    "args": [
+      "bg-red bg-(--other-red) bg-bottom bg-(position:-my-pos)"
+    ],
+    "expected": "bg-(--other-red) bg-(position:-my-pos)"
+  },
+  {
+    "name": "arbitrary-values:137",
+    "args": [
+      "font-(--a) font-(--b)"
+    ],
+    "expected": "font-(--b)"
+  },
+  {
+    "name": "arbitrary-values:138",
+    "args": [
+      "font-(weight:--a) font-(--b)"
+    ],
+    "expected": "font-(--b)"
+  },
+  {
+    "name": "arbitrary-values:139",
+    "args": [
+      "font-(family-name:--a) font-(--b)"
+    ],
+    "expected": "font-(family-name:--a) font-(--b)"
+  },
+  {
+    "name": "arbitrary-variants:6",
+    "args": [
+      "[p]:underline [p]:line-through"
+    ],
+    "expected": "[p]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:7",
+    "args": [
+      "[&>*]:underline [&>*]:line-through"
+    ],
+    "expected": "[&>*]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:8",
+    "args": [
+      "[&>*]:underline [&>*]:line-through [&_div]:line-through"
+    ],
+    "expected": "[&>*]:line-through [&_div]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:11",
+    "args": [
+      "supports-[display:grid]:flex supports-[display:grid]:grid"
+    ],
+    "expected": "supports-[display:grid]:grid"
+  },
+  {
+    "name": "arbitrary-variants:17",
+    "args": [
+      "dark:lg:hover:[&>*]:underline dark:lg:hover:[&>*]:line-through"
+    ],
+    "expected": "dark:lg:hover:[&>*]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:20",
+    "args": [
+      "dark:lg:hover:[&>*]:underline dark:hover:lg:[&>*]:line-through"
+    ],
+    "expected": "dark:hover:lg:[&>*]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:24",
+    "args": [
+      "hover:[&>*]:underline [&>*]:hover:line-through"
+    ],
+    "expected": "hover:[&>*]:underline [&>*]:hover:line-through"
+  },
+  {
+    "name": "arbitrary-variants:48",
+    "args": [
+      "[&[data-open]]:underline [&[data-open]]:line-through"
+    ],
+    "expected": "[&[data-open]]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:92",
+    "args": [
+      "[&>*]:[&_div]:underline [&>*]:[&_div]:line-through"
+    ],
+    "expected": "[&>*]:[&_div]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:95",
+    "args": [
+      "[&>*]:[&_div]:underline [&_div]:[&>*]:line-through"
+    ],
+    "expected": "[&>*]:[&_div]:underline [&_div]:[&>*]:line-through"
+  },
+  {
+    "name": "arbitrary-variants:113",
+    "args": [
+      "[&>*]:[color:red] [&>*]:[color:blue]"
+    ],
+    "expected": "[&>*]:[color:blue]"
+  },
+  {
+    "name": "array-values:6",
+    "args": [
+      [
+        "text-white",
+        "bg-black"
+      ]
+    ],
+    "expected": "text-white bg-black"
+  },
+  {
+    "name": "class-group-conflicts:6",
+    "args": [
+      "overflow-x-auto overflow-x-hidden"
+    ],
+    "expected": "overflow-x-hidden"
+  },
+  {
+    "name": "class-group-conflicts:7",
+    "args": [
+      "basis-full basis-auto"
+    ],
+    "expected": "basis-auto"
+  },
+  {
+    "name": "class-group-conflicts:8",
+    "args": [
+      "w-full w-fit"
+    ],
+    "expected": "w-fit"
+  },
+  {
+    "name": "class-group-conflicts:9",
+    "args": [
+      "overflow-x-auto overflow-x-hidden overflow-x-scroll"
+    ],
+    "expected": "overflow-x-scroll"
+  },
+  {
+    "name": "class-group-conflicts:10",
+    "args": [
+      "overflow-x-auto hover:overflow-x-hidden overflow-x-scroll"
+    ],
+    "expected": "hover:overflow-x-hidden overflow-x-scroll"
+  },
+  {
+    "name": "class-group-conflicts:16",
+    "args": [
+      "col-span-1 col-span-full"
+    ],
+    "expected": "col-span-full"
+  },
+  {
+    "name": "class-group-conflicts:17",
+    "args": [
+      "columns-12 columns-auto"
+    ],
+    "expected": "columns-auto"
+  },
+  {
+    "name": "class-group-conflicts:18",
+    "args": [
+      "columns-auto columns-2xl"
+    ],
+    "expected": "columns-2xl"
+  },
+  {
+    "name": "class-group-conflicts:19",
+    "args": [
+      "gap-2 gap-px basis-px basis-3"
+    ],
+    "expected": "gap-px basis-3"
+  },
+  {
+    "name": "class-group-conflicts:23",
+    "args": [
+      "max-w-lg max-w-none"
+    ],
+    "expected": "max-w-none"
+  },
+  {
+    "name": "class-group-conflicts:24",
+    "args": [
+      "max-w-none max-w-lg"
+    ],
+    "expected": "max-w-lg"
+  },
+  {
+    "name": "class-group-conflicts:25",
+    "args": [
+      "max-h-96 max-h-none"
+    ],
+    "expected": "max-h-none"
+  },
+  {
+    "name": "class-group-conflicts:26",
+    "args": [
+      "max-h-none max-h-96"
+    ],
+    "expected": "max-h-96"
+  },
+  {
+    "name": "class-group-conflicts:27",
+    "args": [
+      "max-h-[300px] max-h-none"
+    ],
+    "expected": "max-h-none"
+  },
+  {
+    "name": "class-group-conflicts:28",
+    "args": [
+      "max-h-none max-h-screen"
+    ],
+    "expected": "max-h-screen"
+  },
+  {
+    "name": "class-group-conflicts:32",
+    "args": [
+      "lining-nums tabular-nums diagonal-fractions"
+    ],
+    "expected": "lining-nums tabular-nums diagonal-fractions"
+  },
+  {
+    "name": "class-group-conflicts:35",
+    "args": [
+      "normal-nums tabular-nums diagonal-fractions"
+    ],
+    "expected": "tabular-nums diagonal-fractions"
+  },
+  {
+    "name": "class-group-conflicts:38",
+    "args": [
+      "tabular-nums diagonal-fractions normal-nums"
+    ],
+    "expected": "normal-nums"
+  },
+  {
+    "name": "class-group-conflicts:39",
+    "args": [
+      "tabular-nums proportional-nums"
+    ],
+    "expected": "proportional-nums"
+  },
+  {
+    "name": "colors:6",
+    "args": [
+      "bg-grey-5 bg-hotpink"
+    ],
+    "expected": "bg-hotpink"
+  },
+  {
+    "name": "colors:7",
+    "args": [
+      "hover:bg-grey-5 hover:bg-hotpink"
+    ],
+    "expected": "hover:bg-hotpink"
+  },
+  {
+    "name": "colors:8",
+    "args": [
+      "stroke-[hsl(350_80%_0%)] stroke-[10px]"
+    ],
+    "expected": "stroke-[hsl(350_80%_0%)] stroke-[10px]"
+  },
+  {
+    "name": "colors:14",
+    "args": [
+      "text-sm text-[color(display-p3_1_0_0/50%)]"
+    ],
+    "expected": "text-sm text-[color(display-p3_1_0_0/50%)]"
+  },
+  {
+    "name": "colors:17",
+    "args": [
+      "text-[color(display-p3_1_0_0/50%)] text-sm"
+    ],
+    "expected": "text-[color(display-p3_1_0_0/50%)] text-sm"
+  },
+  {
+    "name": "colors:20",
+    "args": [
+      "text-red-500 text-[color(display-p3_1_0_0/50%)]"
+    ],
+    "expected": "text-[color(display-p3_1_0_0/50%)]"
+  },
+  {
+    "name": "colors:23",
+    "args": [
+      "text-[color(display-p3_1_0_0/50%)] text-red-500"
+    ],
+    "expected": "text-red-500"
+  },
+  {
+    "name": "colors:24",
+    "args": [
+      "border-2 border-[color(display-p3_1_0_0/50%)]"
+    ],
+    "expected": "border-2 border-[color(display-p3_1_0_0/50%)]"
+  },
+  {
+    "name": "colors:27",
+    "args": [
+      "border-[color(display-p3_1_0_0/50%)] border-2"
+    ],
+    "expected": "border-[color(display-p3_1_0_0/50%)] border-2"
+  },
+  {
+    "name": "colors:30",
+    "args": [
+      "stroke-2 stroke-[color(display-p3_1_0_0/50%)]"
+    ],
+    "expected": "stroke-2 stroke-[color(display-p3_1_0_0/50%)]"
+  },
+  {
+    "name": "colors:33",
+    "args": [
+      "stroke-[color(display-p3_1_0_0/50%)] stroke-2"
+    ],
+    "expected": "stroke-[color(display-p3_1_0_0/50%)] stroke-2"
+  },
+  {
+    "name": "colors:53",
+    "args": [
+      "text-sm text-[light-dark(white,rgb(0_0_0/50%))]"
+    ],
+    "expected": "text-sm text-[light-dark(white,rgb(0_0_0/50%))]"
+  },
+  {
+    "name": "colors:56",
+    "args": [
+      "text-[light-dark(white,rgb(0_0_0/50%))] text-sm"
+    ],
+    "expected": "text-[light-dark(white,rgb(0_0_0/50%))] text-sm"
+  },
+  {
+    "name": "colors:59",
+    "args": [
+      "text-red-500 text-[light-dark(white,rgb(0_0_0/50%))]"
+    ],
+    "expected": "text-[light-dark(white,rgb(0_0_0/50%))]"
+  },
+  {
+    "name": "colors:62",
+    "args": [
+      "text-[light-dark(white,rgb(0_0_0/50%))] text-red-500"
+    ],
+    "expected": "text-red-500"
+  },
+  {
+    "name": "colors:63",
+    "args": [
+      "border-2 border-[light-dark(white,rgb(0_0_0/50%))]"
+    ],
+    "expected": "border-2 border-[light-dark(white,rgb(0_0_0/50%))]"
+  },
+  {
+    "name": "colors:66",
+    "args": [
+      "border-[light-dark(white,rgb(0_0_0/50%))] border-2"
+    ],
+    "expected": "border-[light-dark(white,rgb(0_0_0/50%))] border-2"
+  },
+  {
+    "name": "colors:69",
+    "args": [
+      "stroke-2 stroke-[light-dark(white,rgb(0_0_0/50%))]"
+    ],
+    "expected": "stroke-2 stroke-[light-dark(white,rgb(0_0_0/50%))]"
+  },
+  {
+    "name": "colors:72",
+    "args": [
+      "stroke-[light-dark(white,rgb(0_0_0/50%))] stroke-2"
+    ],
+    "expected": "stroke-[light-dark(white,rgb(0_0_0/50%))] stroke-2"
+  },
+  {
+    "name": "colors:78",
+    "args": [
+      "text-lg text-[--alpha(red/50%)]"
+    ],
+    "expected": "text-lg text-[--alpha(red/50%)]"
+  },
+  {
+    "name": "colors:79",
+    "args": [
+      "text-[--alpha(red/50%)] text-lg"
+    ],
+    "expected": "text-[--alpha(red/50%)] text-lg"
+  },
+  {
+    "name": "colors:80",
+    "args": [
+      "text-red-500 text-[--alpha(red/50%)]"
+    ],
+    "expected": "text-[--alpha(red/50%)]"
+  },
+  {
+    "name": "colors:81",
+    "args": [
+      "text-lg text-[RGB(0_0_0/50%)]"
+    ],
+    "expected": "text-lg text-[RGB(0_0_0/50%)]"
+  },
+  {
+    "name": "colors:82",
+    "args": [
+      "border-2 border-[HSL(0_0%_0%)]"
+    ],
+    "expected": "border-2 border-[HSL(0_0%_0%)]"
+  },
+  {
+    "name": "colors:83",
+    "args": [
+      "text-red-500 text-[RGB(0_0_0/50%)]"
+    ],
+    "expected": "text-[RGB(0_0_0/50%)]"
+  },
+  {
+    "name": "conflicts-across-class-groups:6",
+    "args": [
+      "inset-1 inset-x-1"
+    ],
+    "expected": "inset-1 inset-x-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:7",
+    "args": [
+      "inset-x-1 inset-1"
+    ],
+    "expected": "inset-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:8",
+    "args": [
+      "inset-x-1 left-1 inset-1"
+    ],
+    "expected": "inset-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:9",
+    "args": [
+      "inset-x-1 inset-1 left-1"
+    ],
+    "expected": "inset-1 left-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:10",
+    "args": [
+      "inset-x-1 right-1 inset-1"
+    ],
+    "expected": "inset-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:11",
+    "args": [
+      "inset-x-1 right-1 inset-x-1"
+    ],
+    "expected": "inset-x-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:12",
+    "args": [
+      "inset-x-1 right-1 inset-y-1"
+    ],
+    "expected": "inset-x-1 right-1 inset-y-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:13",
+    "args": [
+      "right-1 inset-x-1 inset-y-1"
+    ],
+    "expected": "inset-x-1 inset-y-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:14",
+    "args": [
+      "inset-x-1 hover:left-1 inset-1"
+    ],
+    "expected": "hover:left-1 inset-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:19",
+    "args": [
+      "ps-2 px-4"
+    ],
+    "expected": "px-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:20",
+    "args": [
+      "pe-2 px-4"
+    ],
+    "expected": "px-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:21",
+    "args": [
+      "px-4 ps-2"
+    ],
+    "expected": "px-4 ps-2"
+  },
+  {
+    "name": "conflicts-across-class-groups:22",
+    "args": [
+      "pbs-2 py-4"
+    ],
+    "expected": "py-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:23",
+    "args": [
+      "ms-2 mx-4"
+    ],
+    "expected": "mx-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:24",
+    "args": [
+      "mbe-2 my-4"
+    ],
+    "expected": "my-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:25",
+    "args": [
+      "start-2 inset-x-4"
+    ],
+    "expected": "inset-x-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:26",
+    "args": [
+      "end-2 inset-x-4"
+    ],
+    "expected": "inset-x-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:27",
+    "args": [
+      "inset-bs-2 inset-y-4"
+    ],
+    "expected": "inset-y-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:28",
+    "args": [
+      "border-s-2 border-x-4"
+    ],
+    "expected": "border-x-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:29",
+    "args": [
+      "border-be-2 border-y-4"
+    ],
+    "expected": "border-y-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:30",
+    "args": [
+      "border-s-red-500 border-x-blue-500"
+    ],
+    "expected": "border-x-blue-500"
+  },
+  {
+    "name": "conflicts-across-class-groups:31",
+    "args": [
+      "border-bs-red-500 border-y-blue-500"
+    ],
+    "expected": "border-y-blue-500"
+  },
+  {
+    "name": "conflicts-across-class-groups:32",
+    "args": [
+      "scroll-ms-2 scroll-mx-4"
+    ],
+    "expected": "scroll-mx-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:33",
+    "args": [
+      "scroll-mbs-2 scroll-my-4"
+    ],
+    "expected": "scroll-my-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:34",
+    "args": [
+      "scroll-ps-2 scroll-px-4"
+    ],
+    "expected": "scroll-px-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:35",
+    "args": [
+      "scroll-pbe-2 scroll-py-4"
+    ],
+    "expected": "scroll-py-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:40",
+    "args": [
+      "content-start place-content-center"
+    ],
+    "expected": "place-content-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:41",
+    "args": [
+      "justify-start place-content-center"
+    ],
+    "expected": "place-content-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:42",
+    "args": [
+      "content-start justify-between place-content-center"
+    ],
+    "expected": "place-content-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:45",
+    "args": [
+      "place-content-center content-start"
+    ],
+    "expected": "place-content-center content-start"
+  },
+  {
+    "name": "conflicts-across-class-groups:46",
+    "args": [
+      "items-start place-items-center"
+    ],
+    "expected": "place-items-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:47",
+    "args": [
+      "items-baseline-last place-items-center"
+    ],
+    "expected": "place-items-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:48",
+    "args": [
+      "justify-items-start place-items-center"
+    ],
+    "expected": "place-items-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:49",
+    "args": [
+      "place-items-center items-start"
+    ],
+    "expected": "place-items-center items-start"
+  },
+  {
+    "name": "conflicts-across-class-groups:50",
+    "args": [
+      "self-start place-self-center"
+    ],
+    "expected": "place-self-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:51",
+    "args": [
+      "justify-self-start place-self-center"
+    ],
+    "expected": "place-self-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:52",
+    "args": [
+      "place-self-center justify-self-start"
+    ],
+    "expected": "place-self-center justify-self-start"
+  },
+  {
+    "name": "conflicts-across-class-groups:55",
+    "args": [
+      "items-start md:place-items-center"
+    ],
+    "expected": "items-start md:place-items-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:56",
+    "args": [
+      "justify-items-start place-content-center"
+    ],
+    "expected": "justify-items-start place-content-center"
+  },
+  {
+    "name": "conflicts-across-class-groups:62",
+    "args": [
+      "ring shadow"
+    ],
+    "expected": "ring shadow"
+  },
+  {
+    "name": "conflicts-across-class-groups:63",
+    "args": [
+      "ring-2 shadow-md"
+    ],
+    "expected": "ring-2 shadow-md"
+  },
+  {
+    "name": "conflicts-across-class-groups:64",
+    "args": [
+      "shadow ring"
+    ],
+    "expected": "shadow ring"
+  },
+  {
+    "name": "conflicts-across-class-groups:65",
+    "args": [
+      "shadow-md ring-2"
+    ],
+    "expected": "shadow-md ring-2"
+  },
+  {
+    "name": "conflicts-across-class-groups:69",
+    "args": [
+      "touch-pan-x touch-pan-right"
+    ],
+    "expected": "touch-pan-right"
+  },
+  {
+    "name": "conflicts-across-class-groups:70",
+    "args": [
+      "touch-none touch-pan-x"
+    ],
+    "expected": "touch-pan-x"
+  },
+  {
+    "name": "conflicts-across-class-groups:71",
+    "args": [
+      "touch-pan-x touch-none"
+    ],
+    "expected": "touch-none"
+  },
+  {
+    "name": "conflicts-across-class-groups:72",
+    "args": [
+      "touch-pan-x touch-pan-y touch-pinch-zoom"
+    ],
+    "expected": "touch-pan-x touch-pan-y touch-pinch-zoom"
+  },
+  {
+    "name": "conflicts-across-class-groups:75",
+    "args": [
+      "touch-manipulation touch-pan-x touch-pan-y touch-pinch-zoom"
+    ],
+    "expected": "touch-pan-x touch-pan-y touch-pinch-zoom"
+  },
+  {
+    "name": "conflicts-across-class-groups:78",
+    "args": [
+      "touch-pan-x touch-pan-y touch-pinch-zoom touch-auto"
+    ],
+    "expected": "touch-auto"
+  },
+  {
+    "name": "conflicts-across-class-groups:83",
+    "args": [
+      "leading-6 text-[1.5rem]"
+    ],
+    "expected": "leading-6 text-[1.5rem]"
+  },
+  {
+    "name": "conflicts-across-class-groups:84",
+    "args": [
+      "leading-[1.75rem] text-[1.5rem]"
+    ],
+    "expected": "leading-[1.75rem] text-[1.5rem]"
+  },
+  {
+    "name": "conflicts-across-class-groups:85",
+    "args": [
+      "leading-6 text-[length:12px]"
+    ],
+    "expected": "leading-6 text-[length:12px]"
+  },
+  {
+    "name": "conflicts-across-class-groups:86",
+    "args": [
+      "leading-6 text-(length:--my-size)"
+    ],
+    "expected": "leading-6 text-(length:--my-size)"
+  },
+  {
+    "name": "conflicts-across-class-groups:89",
+    "args": [
+      "leading-6 text-lg"
+    ],
+    "expected": "leading-6 text-lg"
+  },
+  {
+    "name": "conflicts-across-class-groups:90",
+    "args": [
+      "leading-none text-base"
+    ],
+    "expected": "leading-none text-base"
+  },
+  {
+    "name": "conflicts-across-class-groups:91",
+    "args": [
+      "text-sm leading-6 text-lg"
+    ],
+    "expected": "leading-6 text-lg"
+  },
+  {
+    "name": "conflicts-across-class-groups:94",
+    "args": [
+      "leading-6 text-lg/7"
+    ],
+    "expected": "text-lg/7"
+  },
+  {
+    "name": "conflicts-across-class-groups:95",
+    "args": [
+      "leading-6 text-[1.5rem]/6"
+    ],
+    "expected": "text-[1.5rem]/6"
+  },
+  {
+    "name": "conflicts-across-class-groups:96",
+    "args": [
+      "leading-6 text-[length:12px]/4"
+    ],
+    "expected": "text-[length:12px]/4"
+  },
+  {
+    "name": "conflicts-across-class-groups:99",
+    "args": [
+      "text-lg text-[1.5rem]"
+    ],
+    "expected": "text-[1.5rem]"
+  },
+  {
+    "name": "conflicts-across-class-groups:100",
+    "args": [
+      "text-[1.5rem] text-lg"
+    ],
+    "expected": "text-lg"
+  },
+  {
+    "name": "conflicts-across-class-groups:104",
+    "args": [
+      "overflow-auto inline line-clamp-1"
+    ],
+    "expected": "line-clamp-1"
+  },
+  {
+    "name": "conflicts-across-class-groups:105",
+    "args": [
+      "line-clamp-1 overflow-auto inline"
+    ],
+    "expected": "line-clamp-1 overflow-auto inline"
+  },
+  {
+    "name": "conflicts-across-class-groups:110",
+    "args": [
+      "relative sr-only"
+    ],
+    "expected": "sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:111",
+    "args": [
+      "relative mb-1 sr-only"
+    ],
+    "expected": "sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:112",
+    "args": [
+      "absolute fixed sticky sr-only"
+    ],
+    "expected": "sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:114",
+    "args": [
+      "w-full h-screen size-full sr-only"
+    ],
+    "expected": "sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:115",
+    "args": [
+      "p-4 px-2 ps-1 pt-1 m-4 mx-2 -mt-1 sr-only"
+    ],
+    "expected": "sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:116",
+    "args": [
+      "overflow-auto overflow-x-visible whitespace-nowrap sr-only"
+    ],
+    "expected": "sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:119",
+    "args": [
+      "sr-only relative"
+    ],
+    "expected": "sr-only relative"
+  },
+  {
+    "name": "conflicts-across-class-groups:120",
+    "args": [
+      "sr-only p-4"
+    ],
+    "expected": "sr-only p-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:121",
+    "args": [
+      "not-sr-only relative"
+    ],
+    "expected": "not-sr-only relative"
+  },
+  {
+    "name": "conflicts-across-class-groups:122",
+    "args": [
+      "sr-only not-sr-only"
+    ],
+    "expected": "not-sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:123",
+    "args": [
+      "not-sr-only sr-only"
+    ],
+    "expected": "sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:124",
+    "args": [
+      "relative md:sr-only"
+    ],
+    "expected": "relative md:sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:125",
+    "args": [
+      "hover:p-4 hover:sr-only"
+    ],
+    "expected": "hover:sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:126",
+    "args": [
+      "sr-only md:not-sr-only md:relative md:p-4"
+    ],
+    "expected": "sr-only md:not-sr-only md:relative md:p-4"
+  },
+  {
+    "name": "conflicts-across-class-groups:131",
+    "args": [
+      "relative p-4 not-sr-only"
+    ],
+    "expected": "relative p-4 not-sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:132",
+    "args": [
+      "w-full overflow-auto whitespace-nowrap not-sr-only"
+    ],
+    "expected": "w-full overflow-auto whitespace-nowrap not-sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:135",
+    "args": [
+      "sr-only md:relative md:p-4 md:not-sr-only"
+    ],
+    "expected": "sr-only md:relative md:p-4 md:not-sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:140",
+    "args": [
+      "border-2 sr-only"
+    ],
+    "expected": "border-2 sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:141",
+    "args": [
+      "sr-only border-2"
+    ],
+    "expected": "sr-only border-2"
+  },
+  {
+    "name": "conflicts-across-class-groups:142",
+    "args": [
+      "border-t-2 not-sr-only"
+    ],
+    "expected": "border-t-2 not-sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:145",
+    "args": [
+      "min-w-full max-w-xs min-h-screen max-h-full sr-only"
+    ],
+    "expected": "min-w-full max-w-xs min-h-screen max-h-full sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:148",
+    "args": [
+      "min-inline-full max-block-screen sr-only"
+    ],
+    "expected": "min-inline-full max-block-screen sr-only"
+  },
+  {
+    "name": "conflicts-across-class-groups:151",
+    "args": [
+      "min-w-full sr-only md:not-sr-only"
+    ],
+    "expected": "min-w-full sr-only md:not-sr-only"
+  },
+  {
+    "name": "content-utilities:6",
+    "args": [
+      "content-['hello'] content-[attr(data-content)]"
+    ],
+    "expected": "content-[attr(data-content)]"
+  },
+  {
+    "name": "important-modifier:6",
+    "args": [
+      "font-medium! font-bold!"
+    ],
+    "expected": "font-bold!"
+  },
+  {
+    "name": "important-modifier:7",
+    "args": [
+      "font-medium! font-bold! font-thin"
+    ],
+    "expected": "font-bold! font-thin"
+  },
+  {
+    "name": "important-modifier:8",
+    "args": [
+      "right-2! -inset-x-px!"
+    ],
+    "expected": "-inset-x-px!"
+  },
+  {
+    "name": "important-modifier:9",
+    "args": [
+      "focus:inline! focus:block!"
+    ],
+    "expected": "focus:block!"
+  },
+  {
+    "name": "important-modifier:10",
+    "args": [
+      "[--my-var:20px]! [--my-var:30px]!"
+    ],
+    "expected": "[--my-var:30px]!"
+  },
+  {
+    "name": "important-modifier:14",
+    "args": [
+      "font-medium! !font-bold"
+    ],
+    "expected": "!font-bold"
+  },
+  {
+    "name": "important-modifier:16",
+    "args": [
+      "!font-medium !font-bold"
+    ],
+    "expected": "!font-bold"
+  },
+  {
+    "name": "important-modifier:17",
+    "args": [
+      "!font-medium !font-bold font-thin"
+    ],
+    "expected": "!font-bold font-thin"
+  },
+  {
+    "name": "important-modifier:18",
+    "args": [
+      "!right-2 !-inset-x-px"
+    ],
+    "expected": "!-inset-x-px"
+  },
+  {
+    "name": "important-modifier:19",
+    "args": [
+      "focus:!inline focus:!block"
+    ],
+    "expected": "focus:!block"
+  },
+  {
+    "name": "important-modifier:20",
+    "args": [
+      "![--my-var:20px] ![--my-var:30px]"
+    ],
+    "expected": "![--my-var:30px]"
+  },
+  {
+    "name": "important-modifier:25",
+    "args": [
+      "!text-lg/7 !text-sm"
+    ],
+    "expected": "!text-sm"
+  },
+  {
+    "name": "important-modifier:26",
+    "args": [
+      "!text-lg/7 !text-lg/9"
+    ],
+    "expected": "!text-lg/9"
+  },
+  {
+    "name": "important-modifier:27",
+    "args": [
+      "!text-lg/7 !text-sm/6"
+    ],
+    "expected": "!text-sm/6"
+  },
+  {
+    "name": "important-modifier:28",
+    "args": [
+      "!p-4/7 !p-2/9"
+    ],
+    "expected": "!p-2/9"
+  },
+  {
+    "name": "important-modifier:29",
+    "args": [
+      "!text-lg/[0/1] !text-sm"
+    ],
+    "expected": "!text-sm"
+  },
+  {
+    "name": "important-modifier:30",
+    "args": [
+      "!text-lg/7 font-medium!"
+    ],
+    "expected": "!text-lg/7 font-medium!"
+  },
+  {
+    "name": "mask-image:6",
+    "args": [
+      "mask-t-from-50% mask-y-from-20%"
+    ],
+    "expected": "mask-y-from-20%"
+  },
+  {
+    "name": "mask-image:7",
+    "args": [
+      "mask-l-from-10% mask-r-from-30% mask-x-from-20%"
+    ],
+    "expected": "mask-x-from-20%"
+  },
+  {
+    "name": "mask-image:8",
+    "args": [
+      "mask-l-to-70% mask-r-to-90% mask-x-to-80%"
+    ],
+    "expected": "mask-x-to-80%"
+  },
+  {
+    "name": "mask-image:9",
+    "args": [
+      "mask-t-from-10% mask-b-from-30% mask-y-from-20%"
+    ],
+    "expected": "mask-y-from-20%"
+  },
+  {
+    "name": "mask-image:10",
+    "args": [
+      "mask-t-to-70% mask-b-to-90% mask-y-to-80%"
+    ],
+    "expected": "mask-y-to-80%"
+  },
+  {
+    "name": "mask-image:14",
+    "args": [
+      "mask-r-to-red-500 mask-x-to-blue-500"
+    ],
+    "expected": "mask-x-to-blue-500"
+  },
+  {
+    "name": "mask-image:15",
+    "args": [
+      "mask-l-from-red-500 mask-r-from-green-500 mask-x-from-blue-500"
+    ],
+    "expected": "mask-x-from-blue-500"
+  },
+  {
+    "name": "mask-image:18",
+    "args": [
+      "mask-l-to-red-500 mask-r-to-green-500 mask-x-to-blue-500"
+    ],
+    "expected": "mask-x-to-blue-500"
+  },
+  {
+    "name": "mask-image:21",
+    "args": [
+      "mask-t-from-red-500 mask-b-from-green-500 mask-y-from-blue-500"
+    ],
+    "expected": "mask-y-from-blue-500"
+  },
+  {
+    "name": "mask-image:24",
+    "args": [
+      "mask-t-to-red-500 mask-b-to-green-500 mask-y-to-blue-500"
+    ],
+    "expected": "mask-y-to-blue-500"
+  },
+  {
+    "name": "mask-image:30",
+    "args": [
+      "mask-x-from-20% mask-l-from-10% mask-r-from-30%"
+    ],
+    "expected": "mask-x-from-20% mask-l-from-10% mask-r-from-30%"
+  },
+  {
+    "name": "mask-image:33",
+    "args": [
+      "mask-x-to-80% mask-l-to-70% mask-r-to-90%"
+    ],
+    "expected": "mask-x-to-80% mask-l-to-70% mask-r-to-90%"
+  },
+  {
+    "name": "mask-image:36",
+    "args": [
+      "mask-y-from-20% mask-t-from-10% mask-b-from-30%"
+    ],
+    "expected": "mask-y-from-20% mask-t-from-10% mask-b-from-30%"
+  },
+  {
+    "name": "mask-image:39",
+    "args": [
+      "mask-y-to-80% mask-t-to-70% mask-b-to-90%"
+    ],
+    "expected": "mask-y-to-80% mask-t-to-70% mask-b-to-90%"
+  },
+  {
+    "name": "mask-image:45",
+    "args": [
+      "mask-x-from-blue-500 mask-l-from-red-500 mask-r-from-green-500"
+    ],
+    "expected": "mask-x-from-blue-500 mask-l-from-red-500 mask-r-from-green-500"
+  },
+  {
+    "name": "mask-image:48",
+    "args": [
+      "mask-x-to-blue-500 mask-l-to-red-500 mask-r-to-green-500"
+    ],
+    "expected": "mask-x-to-blue-500 mask-l-to-red-500 mask-r-to-green-500"
+  },
+  {
+    "name": "mask-image:51",
+    "args": [
+      "mask-y-from-blue-500 mask-t-from-red-500 mask-b-from-green-500"
+    ],
+    "expected": "mask-y-from-blue-500 mask-t-from-red-500 mask-b-from-green-500"
+  },
+  {
+    "name": "mask-image:54",
+    "args": [
+      "mask-y-to-blue-500 mask-t-to-red-500 mask-b-to-green-500"
+    ],
+    "expected": "mask-y-to-blue-500 mask-t-to-red-500 mask-b-to-green-500"
+  },
+  {
+    "name": "mask-image:60",
+    "args": [
+      "mask-t-to-red-500 mask-b-to-green-500 mask-x-to-blue-500"
+    ],
+    "expected": "mask-t-to-red-500 mask-b-to-green-500 mask-x-to-blue-500"
+  },
+  {
+    "name": "mask-image:63",
+    "args": [
+      "mask-l-from-10% mask-r-from-30% mask-y-from-20%"
+    ],
+    "expected": "mask-l-from-10% mask-r-from-30% mask-y-from-20%"
+  },
+  {
+    "name": "mask-image:66",
+    "args": [
+      "mask-x-to-red-500 mask-y-to-blue-500"
+    ],
+    "expected": "mask-x-to-red-500 mask-y-to-blue-500"
+  },
+  {
+    "name": "mask-image:69",
+    "args": [
+      "mask-l-from-10% mask-x-to-80%"
+    ],
+    "expected": "mask-l-from-10% mask-x-to-80%"
+  },
+  {
+    "name": "mask-image:70",
+    "args": [
+      "mask-b-to-red-500 mask-y-from-blue-500"
+    ],
+    "expected": "mask-b-to-red-500 mask-y-from-blue-500"
+  },
+  {
+    "name": "mask-image:73",
+    "args": [
+      "mask-r-to-50% mask-x-to-blue-500"
+    ],
+    "expected": "mask-r-to-50% mask-x-to-blue-500"
+  },
+  {
+    "name": "mask-image:74",
+    "args": [
+      "mask-t-from-red-500 mask-y-from-20%"
+    ],
+    "expected": "mask-t-from-red-500 mask-y-from-20%"
+  },
+  {
+    "name": "mask-image:80",
+    "args": [
+      "mask-r-from-[length:12px] mask-x-from-[length:24px]"
+    ],
+    "expected": "mask-x-from-[length:24px]"
+  },
+  {
+    "name": "mask-image:83",
+    "args": [
+      "mask-b-to-(color:--edge) mask-y-to-(color:--axis)"
+    ],
+    "expected": "mask-y-to-(color:--axis)"
+  },
+  {
+    "name": "mask-image:119",
+    "args": [
+      "mask-r-from-50% mask-x-from-[hsl(0_0%_0%)]"
+    ],
+    "expected": "mask-r-from-50% mask-x-from-[hsl(0_0%_0%)]"
+  },
+  {
+    "name": "mask-image:122",
+    "args": [
+      "mask-b-to-red-500 mask-y-to-[color(srgb_100%_0%_0%)]"
+    ],
+    "expected": "mask-y-to-[color(srgb_100%_0%_0%)]"
+  },
+  {
+    "name": "mask-image:125",
+    "args": [
+      "mask-r-from-50% mask-x-from-[--alpha(red/50%)]"
+    ],
+    "expected": "mask-r-from-50% mask-x-from-[--alpha(red/50%)]"
+  },
+  {
+    "name": "mask-image:142",
+    "args": [
+      "hover:mask-r-to-red-500 hover:mask-x-to-blue-500"
+    ],
+    "expected": "hover:mask-x-to-blue-500"
+  },
+  {
+    "name": "mask-image:145",
+    "args": [
+      "hover:mask-r-to-red-500 focus:mask-x-to-blue-500"
+    ],
+    "expected": "hover:mask-r-to-red-500 focus:mask-x-to-blue-500"
+  },
+  {
+    "name": "mask-image:148",
+    "args": [
+      "mask-t-from-50%! mask-y-from-20%!"
+    ],
+    "expected": "mask-y-from-20%!"
+  },
+  {
+    "name": "mask-image:149",
+    "args": [
+      "mask-t-from-50%! mask-y-from-20%"
+    ],
+    "expected": "mask-t-from-50%! mask-y-from-20%"
+  },
+  {
+    "name": "mask-image:153",
+    "args": [
+      "mask-circle mask-ellipse"
+    ],
+    "expected": "mask-ellipse"
+  },
+  {
+    "name": "mask-image:154",
+    "args": [
+      "mask-ellipse mask-circle"
+    ],
+    "expected": "mask-circle"
+  },
+  {
+    "name": "mask-image:155",
+    "args": [
+      "mask-radial-from-50% mask-ellipse md:mask-circle mask-circle"
+    ],
+    "expected": "mask-radial-from-50% md:mask-circle mask-circle"
+  },
+  {
+    "name": "mask-image:158",
+    "args": [
+      "mask-circle mask-radial-closest-side mask-radial-at-top"
+    ],
+    "expected": "mask-circle mask-radial-closest-side mask-radial-at-top"
+  },
+  {
+    "name": "mask-image:161",
+    "args": [
+      "mask-circle mask-none mask-add"
+    ],
+    "expected": "mask-circle mask-none mask-add"
+  },
+  {
+    "name": "modifiers:6",
+    "args": [
+      "hover:block hover:inline"
+    ],
+    "expected": "hover:inline"
+  },
+  {
+    "name": "modifiers:7",
+    "args": [
+      "hover:block hover:focus:inline"
+    ],
+    "expected": "hover:block hover:focus:inline"
+  },
+  {
+    "name": "modifiers:8",
+    "args": [
+      "hover:block hover:focus:inline focus:hover:inline"
+    ],
+    "expected": "hover:block focus:hover:inline"
+  },
+  {
+    "name": "modifiers:11",
+    "args": [
+      "focus-within:inline focus-within:block"
+    ],
+    "expected": "focus-within:block"
+  },
+  {
+    "name": "modifiers:15",
+    "args": [
+      "text-lg/7 text-lg/8"
+    ],
+    "expected": "text-lg/8"
+  },
+  {
+    "name": "modifiers:16",
+    "args": [
+      "text-lg/none leading-9"
+    ],
+    "expected": "text-lg/none leading-9"
+  },
+  {
+    "name": "modifiers:17",
+    "args": [
+      "leading-9 text-lg/none"
+    ],
+    "expected": "text-lg/none"
+  },
+  {
+    "name": "modifiers:18",
+    "args": [
+      "w-full w-1/2"
+    ],
+    "expected": "w-1/2"
+  },
+  {
+    "name": "modifiers:64",
+    "args": [
+      "c:d:e:block d:c:e:inline"
+    ],
+    "expected": "d:c:e:inline"
+  },
+  {
+    "name": "modifiers:65",
+    "args": [
+      "*:before:block *:before:inline"
+    ],
+    "expected": "*:before:inline"
+  },
+  {
+    "name": "modifiers:66",
+    "args": [
+      "*:before:block before:*:inline"
+    ],
+    "expected": "*:before:block before:*:inline"
+  },
+  {
+    "name": "modifiers:67",
+    "args": [
+      "x:y:*:z:block y:x:*:z:inline"
+    ],
+    "expected": "y:x:*:z:inline"
+  },
+  {
+    "name": "negative-values:6",
+    "args": [
+      "-m-2 -m-5"
+    ],
+    "expected": "-m-5"
+  },
+  {
+    "name": "negative-values:7",
+    "args": [
+      "-top-12 -top-2000"
+    ],
+    "expected": "-top-2000"
+  },
+  {
+    "name": "negative-values:11",
+    "args": [
+      "-m-2 m-auto"
+    ],
+    "expected": "m-auto"
+  },
+  {
+    "name": "negative-values:12",
+    "args": [
+      "top-12 -top-69"
+    ],
+    "expected": "-top-69"
+  },
+  {
+    "name": "negative-values:16",
+    "args": [
+      "-right-1 inset-x-1"
+    ],
+    "expected": "inset-x-1"
+  },
+  {
+    "name": "negative-values:17",
+    "args": [
+      "hover:focus:-right-1 focus:hover:inset-x-1"
+    ],
+    "expected": "focus:hover:inset-x-1"
+  },
+  {
+    "name": "non-conflicting-classes:6",
+    "args": [
+      "border-t border-white/10"
+    ],
+    "expected": "border-t border-white/10"
+  },
+  {
+    "name": "non-conflicting-classes:7",
+    "args": [
+      "border-t border-white"
+    ],
+    "expected": "border-t border-white"
+  },
+  {
+    "name": "non-conflicting-classes:8",
+    "args": [
+      "text-3.5xl text-black"
+    ],
+    "expected": "text-3.5xl text-black"
+  },
+  {
+    "name": "non-tailwind-classes:6",
+    "args": [
+      "non-tailwind-class inline block"
+    ],
+    "expected": "non-tailwind-class block"
+  },
+  {
+    "name": "non-tailwind-classes:7",
+    "args": [
+      "inline block inline-1"
+    ],
+    "expected": "block inline-1"
+  },
+  {
+    "name": "non-tailwind-classes:8",
+    "args": [
+      "inline block i-inline"
+    ],
+    "expected": "block i-inline"
+  },
+  {
+    "name": "non-tailwind-classes:9",
+    "args": [
+      "focus:inline focus:block focus:inline-1"
+    ],
+    "expected": "focus:block focus:inline-1"
+  },
+  {
+    "name": "per-side-border-colors:6",
+    "args": [
+      "border-t-some-blue border-t-other-blue"
+    ],
+    "expected": "border-t-other-blue"
+  },
+  {
+    "name": "per-side-border-colors:7",
+    "args": [
+      "border-t-some-blue border-some-blue"
+    ],
+    "expected": "border-some-blue"
+  },
+  {
+    "name": "per-side-border-colors:8",
+    "args": [
+      "border-some-blue border-s-some-blue"
+    ],
+    "expected": "border-some-blue border-s-some-blue"
+  },
+  {
+    "name": "per-side-border-colors:9",
+    "args": [
+      "border-e-some-blue border-some-blue"
+    ],
+    "expected": "border-some-blue"
+  },
+  {
+    "name": "pseudo-variants:6",
+    "args": [
+      "empty:p-2 empty:p-3"
+    ],
+    "expected": "empty:p-3"
+  },
+  {
+    "name": "pseudo-variants:7",
+    "args": [
+      "hover:empty:p-2 hover:empty:p-3"
+    ],
+    "expected": "hover:empty:p-3"
+  },
+  {
+    "name": "pseudo-variants:8",
+    "args": [
+      "read-only:p-2 read-only:p-3"
+    ],
+    "expected": "read-only:p-3"
+  },
+  {
+    "name": "pseudo-variants:12",
+    "args": [
+      "group-empty:p-2 group-empty:p-3"
+    ],
+    "expected": "group-empty:p-3"
+  },
+  {
+    "name": "pseudo-variants:13",
+    "args": [
+      "peer-empty:p-2 peer-empty:p-3"
+    ],
+    "expected": "peer-empty:p-3"
+  },
+  {
+    "name": "pseudo-variants:14",
+    "args": [
+      "group-empty:p-2 peer-empty:p-3"
+    ],
+    "expected": "group-empty:p-2 peer-empty:p-3"
+  },
+  {
+    "name": "pseudo-variants:15",
+    "args": [
+      "hover:group-empty:p-2 hover:group-empty:p-3"
+    ],
+    "expected": "hover:group-empty:p-3"
+  },
+  {
+    "name": "pseudo-variants:16",
+    "args": [
+      "group-read-only:p-2 group-read-only:p-3"
+    ],
+    "expected": "group-read-only:p-3"
+  },
+  {
+    "name": "standalone-classes:6",
+    "args": [
+      "inline block"
+    ],
+    "expected": "block"
+  },
+  {
+    "name": "standalone-classes:7",
+    "args": [
+      "hover:block hover:inline"
+    ],
+    "expected": "hover:inline"
+  },
+  {
+    "name": "standalone-classes:8",
+    "args": [
+      "hover:block hover:block"
+    ],
+    "expected": "hover:block"
+  },
+  {
+    "name": "standalone-classes:9",
+    "args": [
+      "inline hover:inline focus:inline hover:block hover:focus:block"
+    ],
+    "expected": "inline focus:inline hover:block hover:focus:block"
+  },
+  {
+    "name": "standalone-classes:12",
+    "args": [
+      "underline line-through"
+    ],
+    "expected": "line-through"
+  },
+  {
+    "name": "standalone-classes:13",
+    "args": [
+      "line-through no-underline"
+    ],
+    "expected": "no-underline"
+  },
+  {
+    "name": "tailwind-css-versions:6",
+    "args": [
+      "text-red text-lg/7 text-lg/8"
+    ],
+    "expected": "text-red text-lg/8"
+  },
+  {
+    "name": "tailwind-css-versions:24",
+    "args": [
+      "hyphens-auto hyphens-manual"
+    ],
+    "expected": "hyphens-manual"
+  },
+  {
+    "name": "tailwind-css-versions:28",
+    "args": [
+      "from-0% from-red"
+    ],
+    "expected": "from-0% from-red"
+  },
+  {
+    "name": "tailwind-css-versions:32",
+    "args": [
+      "caption-top caption-bottom"
+    ],
+    "expected": "caption-bottom"
+  },
+  {
+    "name": "tailwind-css-versions:33",
+    "args": [
+      "line-clamp-2 line-clamp-none line-clamp-[10]"
+    ],
+    "expected": "line-clamp-[10]"
+  },
+  {
+    "name": "tailwind-css-versions:34",
+    "args": [
+      "delay-150 delay-0 duration-150 duration-0"
+    ],
+    "expected": "delay-0 duration-0"
+  },
+  {
+    "name": "tailwind-css-versions:35",
+    "args": [
+      "justify-normal justify-center justify-stretch"
+    ],
+    "expected": "justify-stretch"
+  },
+  {
+    "name": "tailwind-css-versions:36",
+    "args": [
+      "content-normal content-center content-stretch"
+    ],
+    "expected": "content-stretch"
+  },
+  {
+    "name": "tailwind-css-versions:37",
+    "args": [
+      "whitespace-nowrap whitespace-break-spaces"
+    ],
+    "expected": "whitespace-break-spaces"
+  },
+  {
+    "name": "tailwind-css-versions:41",
+    "args": [
+      "h-svh h-dvh w-svw w-dvw"
+    ],
+    "expected": "h-dvh w-dvw"
+  },
+  {
+    "name": "tailwind-css-versions:47",
+    "args": [
+      "text-wrap text-pretty"
+    ],
+    "expected": "text-pretty"
+  },
+  {
+    "name": "tailwind-css-versions:48",
+    "args": [
+      "w-5 h-3 size-10 w-12"
+    ],
+    "expected": "size-10 w-12"
+  },
+  {
+    "name": "tailwind-css-versions:49",
+    "args": [
+      "grid-cols-2 grid-cols-subgrid grid-rows-5 grid-rows-subgrid"
+    ],
+    "expected": "grid-cols-subgrid grid-rows-subgrid"
+  },
+  {
+    "name": "tailwind-css-versions:52",
+    "args": [
+      "min-w-0 min-w-50 min-w-px max-w-0 max-w-50 max-w-px"
+    ],
+    "expected": "min-w-px max-w-px"
+  },
+  {
+    "name": "tailwind-css-versions:53",
+    "args": [
+      "forced-color-adjust-none forced-color-adjust-auto"
+    ],
+    "expected": "forced-color-adjust-auto"
+  },
+  {
+    "name": "tailwind-css-versions:56",
+    "args": [
+      "appearance-none appearance-auto"
+    ],
+    "expected": "appearance-auto"
+  },
+  {
+    "name": "tailwind-css-versions:57",
+    "args": [
+      "float-start float-end clear-start clear-end"
+    ],
+    "expected": "float-end clear-end"
+  },
+  {
+    "name": "tailwind-css-versions:58",
+    "args": [
+      "*:p-10 *:p-20 hover:*:p-10 hover:*:p-20"
+    ],
+    "expected": "*:p-20 hover:*:p-20"
+  },
+  {
+    "name": "tailwind-css-versions:62",
+    "args": [
+      "transform-3d transform-flat"
+    ],
+    "expected": "transform-flat"
+  },
+  {
+    "name": "tailwind-css-versions:63",
+    "args": [
+      "rotate-12 rotate-x-2 rotate-none rotate-y-3"
+    ],
+    "expected": "rotate-x-2 rotate-none rotate-y-3"
+  },
+  {
+    "name": "tailwind-css-versions:66",
+    "args": [
+      "perspective-dramatic perspective-none perspective-midrange"
+    ],
+    "expected": "perspective-midrange"
+  },
+  {
+    "name": "tailwind-css-versions:69",
+    "args": [
+      "perspective-origin-center perspective-origin-top-left"
+    ],
+    "expected": "perspective-origin-top-left"
+  },
+  {
+    "name": "tailwind-css-versions:72",
+    "args": [
+      "bg-linear-to-r bg-linear-45"
+    ],
+    "expected": "bg-linear-45"
+  },
+  {
+    "name": "tailwind-css-versions:73",
+    "args": [
+      "bg-linear-to-r bg-radial-[something] bg-conic-10"
+    ],
+    "expected": "bg-conic-10"
+  },
+  {
+    "name": "tailwind-css-versions:74",
+    "args": [
+      "bg-conic bg-conic-10"
+    ],
+    "expected": "bg-conic-10"
+  },
+  {
+    "name": "tailwind-css-versions:75",
+    "args": [
+      "bg-conic-10 bg-conic"
+    ],
+    "expected": "bg-conic"
+  },
+  {
+    "name": "tailwind-css-versions:76",
+    "args": [
+      "bg-radial bg-conic/decreasing"
+    ],
+    "expected": "bg-conic/decreasing"
+  },
+  {
+    "name": "tailwind-css-versions:77",
+    "args": [
+      "bg-red-500 bg-conic"
+    ],
+    "expected": "bg-red-500 bg-conic"
+  },
+  {
+    "name": "tailwind-css-versions:78",
+    "args": [
+      "ring-4 ring-orange inset-ring inset-ring-3 inset-ring-blue"
+    ],
+    "expected": "ring-4 ring-orange inset-ring-3 inset-ring-blue"
+  },
+  {
+    "name": "tailwind-css-versions:81",
+    "args": [
+      "field-sizing-content field-sizing-fixed"
+    ],
+    "expected": "field-sizing-fixed"
+  },
+  {
+    "name": "tailwind-css-versions:82",
+    "args": [
+      "scheme-normal scheme-dark"
+    ],
+    "expected": "scheme-dark"
+  },
+  {
+    "name": "tailwind-css-versions:83",
+    "args": [
+      "font-stretch-expanded font-stretch-[66.66%] font-stretch-50%"
+    ],
+    "expected": "font-stretch-50%"
+  },
+  {
+    "name": "tailwind-css-versions:86",
+    "args": [
+      "col-span-full col-2 row-span-3 row-4"
+    ],
+    "expected": "col-2 row-4"
+  },
+  {
+    "name": "tailwind-css-versions:87",
+    "args": [
+      "flex-1 flex-(--my-flex)"
+    ],
+    "expected": "flex-(--my-flex)"
+  },
+  {
+    "name": "tailwind-css-versions:88",
+    "args": [
+      "grow flex-(--my-flex) flex-none"
+    ],
+    "expected": "flex-none"
+  },
+  {
+    "name": "tailwind-css-versions:89",
+    "args": [
+      "via-red-500 via-(--mobile-header-gradient)"
+    ],
+    "expected": "via-(--mobile-header-gradient)"
+  },
+  {
+    "name": "tailwind-css-versions:92",
+    "args": [
+      "via-red-500 via-(length:--mobile-header-gradient)"
+    ],
+    "expected": "via-red-500 via-(length:--mobile-header-gradient)"
+  },
+  {
+    "name": "tailwind-css-versions:95",
+    "args": [
+      "decoration-(--my-color) decoration-2"
+    ],
+    "expected": "decoration-(--my-color) decoration-2"
+  },
+  {
+    "name": "tailwind-css-versions:98",
+    "args": [
+      "decoration-(--my-color) decoration-red-500"
+    ],
+    "expected": "decoration-red-500"
+  },
+  {
+    "name": "tailwind-css-versions:99",
+    "args": [
+      "decoration-(length:--my-thickness) decoration-2"
+    ],
+    "expected": "decoration-2"
+  },
+  {
+    "name": "tailwind-css-versions:100",
+    "args": [
+      "decoration-(percentage:--my-thickness) decoration-2"
+    ],
+    "expected": "decoration-2"
+  },
+  {
+    "name": "tailwind-css-versions:101",
+    "args": [
+      "decoration-(percentage:--my-thickness) decoration-red-500"
+    ],
+    "expected": "decoration-(percentage:--my-thickness) decoration-red-500"
+  },
+  {
+    "name": "tailwind-css-versions:104",
+    "args": [
+      "decoration-(color:--my-color) decoration-2"
+    ],
+    "expected": "decoration-(color:--my-color) decoration-2"
+  },
+  {
+    "name": "tailwind-css-versions:108",
+    "args": [
+      "shadow-inner shadow-lg"
+    ],
+    "expected": "shadow-lg"
+  },
+  {
+    "name": "tailwind-css-versions:109",
+    "args": [
+      "shadow-lg shadow-inner"
+    ],
+    "expected": "shadow-inner"
+  },
+  {
+    "name": "tailwind-css-versions:110",
+    "args": [
+      "shadow-initial shadow-inner"
+    ],
+    "expected": "shadow-initial shadow-inner"
+  },
+  {
+    "name": "tailwind-css-versions:114",
+    "args": [
+      "items-baseline items-baseline-last"
+    ],
+    "expected": "items-baseline-last"
+  },
+  {
+    "name": "tailwind-css-versions:115",
+    "args": [
+      "self-baseline self-baseline-last"
+    ],
+    "expected": "self-baseline-last"
+  },
+  {
+    "name": "tailwind-css-versions:116",
+    "args": [
+      "place-content-center place-content-end-safe place-content-center-safe"
+    ],
+    "expected": "place-content-center-safe"
+  },
+  {
+    "name": "tailwind-css-versions:119",
+    "args": [
+      "items-center-safe items-baseline items-end-safe"
+    ],
+    "expected": "items-end-safe"
+  },
+  {
+    "name": "tailwind-css-versions:120",
+    "args": [
+      "wrap-break-word wrap-normal wrap-anywhere"
+    ],
+    "expected": "wrap-anywhere"
+  },
+  {
+    "name": "tailwind-css-versions:121",
+    "args": [
+      "text-shadow-none text-shadow-2xl"
+    ],
+    "expected": "text-shadow-2xl"
+  },
+  {
+    "name": "tailwind-css-versions:127",
+    "args": [
+      "mask-add mask-subtract"
+    ],
+    "expected": "mask-subtract"
+  },
+  {
+    "name": "tailwind-css-versions:176",
+    "args": [
+      "mask-type-luminance mask-type-alpha"
+    ],
+    "expected": "mask-type-alpha"
+  },
+  {
+    "name": "tailwind-css-versions:177",
+    "args": [
+      "shadow-md shadow-lg/25 text-shadow-md text-shadow-lg/25"
+    ],
+    "expected": "shadow-lg/25 text-shadow-lg/25"
+  },
+  {
+    "name": "tailwind-css-versions:183",
+    "args": [
+      "drop-shadow-[#123456] drop-shadow-some-color"
+    ],
+    "expected": "drop-shadow-some-color"
+  },
+  {
+    "name": "tailwind-css-versions:184",
+    "args": [
+      "drop-shadow-2xl drop-shadow-[shadow:foo]"
+    ],
+    "expected": "drop-shadow-[shadow:foo]"
+  },
+  {
+    "name": "tailwind-css-versions:188",
+    "args": [
+      "h-12 h-lh"
+    ],
+    "expected": "h-lh"
+  },
+  {
+    "name": "tailwind-css-versions:189",
+    "args": [
+      "min-h-12 min-h-lh"
+    ],
+    "expected": "min-h-lh"
+  },
+  {
+    "name": "tailwind-css-versions:190",
+    "args": [
+      "max-h-12 max-h-lh"
+    ],
+    "expected": "max-h-lh"
+  },
+  {
+    "name": "tailwind-css-versions:196",
+    "args": [
+      "inset-s-1 inset-s-2"
+    ],
+    "expected": "inset-s-2"
+  },
+  {
+    "name": "tailwind-css-versions:197",
+    "args": [
+      "inset-e-1 inset-e-2"
+    ],
+    "expected": "inset-e-2"
+  },
+  {
+    "name": "tailwind-css-versions:198",
+    "args": [
+      "inset-bs-1 inset-bs-2"
+    ],
+    "expected": "inset-bs-2"
+  },
+  {
+    "name": "tailwind-css-versions:199",
+    "args": [
+      "inset-be-1 inset-be-2"
+    ],
+    "expected": "inset-be-2"
+  },
+  {
+    "name": "tailwind-css-versions:201",
+    "args": [
+      "start-1 inset-s-2"
+    ],
+    "expected": "inset-s-2"
+  },
+  {
+    "name": "tailwind-css-versions:202",
+    "args": [
+      "inset-s-1 start-2"
+    ],
+    "expected": "start-2"
+  },
+  {
+    "name": "tailwind-css-versions:203",
+    "args": [
+      "end-1 inset-e-2"
+    ],
+    "expected": "inset-e-2"
+  },
+  {
+    "name": "tailwind-css-versions:204",
+    "args": [
+      "inset-e-1 end-2"
+    ],
+    "expected": "end-2"
+  },
+  {
+    "name": "tailwind-css-versions:206",
+    "args": [
+      "inset-s-1 inset-e-2 inset-bs-3 inset-be-4 inset-0"
+    ],
+    "expected": "inset-0"
+  },
+  {
+    "name": "tailwind-css-versions:207",
+    "args": [
+      "inset-0 inset-s-1 inset-bs-1"
+    ],
+    "expected": "inset-0 inset-s-1 inset-bs-1"
+  },
+  {
+    "name": "tailwind-css-versions:209",
+    "args": [
+      "inset-y-1 inset-bs-2 inset-be-3"
+    ],
+    "expected": "inset-y-1 inset-bs-2 inset-be-3"
+  },
+  {
+    "name": "tailwind-css-versions:210",
+    "args": [
+      "top-1 inset-bs-2 bottom-3 inset-be-4"
+    ],
+    "expected": "top-1 inset-bs-2 bottom-3 inset-be-4"
+  },
+  {
+    "name": "tailwind-css-versions:216",
+    "args": [
+      "pbs-1 pbs-2"
+    ],
+    "expected": "pbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:217",
+    "args": [
+      "pbe-1 pbe-2"
+    ],
+    "expected": "pbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:218",
+    "args": [
+      "mbs-1 mbs-2"
+    ],
+    "expected": "mbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:219",
+    "args": [
+      "mbe-1 mbe-2"
+    ],
+    "expected": "mbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:221",
+    "args": [
+      "pt-1 pbs-2"
+    ],
+    "expected": "pt-1 pbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:222",
+    "args": [
+      "pb-1 pbe-2"
+    ],
+    "expected": "pb-1 pbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:223",
+    "args": [
+      "mt-1 mbs-2"
+    ],
+    "expected": "mt-1 mbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:224",
+    "args": [
+      "mb-1 mbe-2"
+    ],
+    "expected": "mb-1 mbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:226",
+    "args": [
+      "p-0 pbs-1 pbe-1"
+    ],
+    "expected": "p-0 pbs-1 pbe-1"
+  },
+  {
+    "name": "tailwind-css-versions:227",
+    "args": [
+      "pbs-1 pbe-1 p-0"
+    ],
+    "expected": "p-0"
+  },
+  {
+    "name": "tailwind-css-versions:228",
+    "args": [
+      "m-0 mbs-1 mbe-1"
+    ],
+    "expected": "m-0 mbs-1 mbe-1"
+  },
+  {
+    "name": "tailwind-css-versions:229",
+    "args": [
+      "mbs-1 mbe-1 m-0"
+    ],
+    "expected": "m-0"
+  },
+  {
+    "name": "tailwind-css-versions:231",
+    "args": [
+      "py-1 pbs-2 pbe-3"
+    ],
+    "expected": "py-1 pbs-2 pbe-3"
+  },
+  {
+    "name": "tailwind-css-versions:232",
+    "args": [
+      "my-1 mbs-2 mbe-3"
+    ],
+    "expected": "my-1 mbs-2 mbe-3"
+  },
+  {
+    "name": "tailwind-css-versions:236",
+    "args": [
+      "scroll-pbs-1 scroll-pbs-2"
+    ],
+    "expected": "scroll-pbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:237",
+    "args": [
+      "scroll-pbe-1 scroll-pbe-2"
+    ],
+    "expected": "scroll-pbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:238",
+    "args": [
+      "scroll-mbs-1 scroll-mbs-2"
+    ],
+    "expected": "scroll-mbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:239",
+    "args": [
+      "scroll-mbe-1 scroll-mbe-2"
+    ],
+    "expected": "scroll-mbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:241",
+    "args": [
+      "scroll-pt-1 scroll-pbs-2"
+    ],
+    "expected": "scroll-pt-1 scroll-pbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:242",
+    "args": [
+      "scroll-pb-1 scroll-pbe-2"
+    ],
+    "expected": "scroll-pb-1 scroll-pbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:243",
+    "args": [
+      "scroll-mt-1 scroll-mbs-2"
+    ],
+    "expected": "scroll-mt-1 scroll-mbs-2"
+  },
+  {
+    "name": "tailwind-css-versions:244",
+    "args": [
+      "scroll-mb-1 scroll-mbe-2"
+    ],
+    "expected": "scroll-mb-1 scroll-mbe-2"
+  },
+  {
+    "name": "tailwind-css-versions:246",
+    "args": [
+      "scroll-p-0 scroll-pbs-1 scroll-pbe-1"
+    ],
+    "expected": "scroll-p-0 scroll-pbs-1 scroll-pbe-1"
+  },
+  {
+    "name": "tailwind-css-versions:249",
+    "args": [
+      "scroll-pbs-1 scroll-pbe-1 scroll-p-0"
+    ],
+    "expected": "scroll-p-0"
+  },
+  {
+    "name": "tailwind-css-versions:250",
+    "args": [
+      "scroll-m-0 scroll-mbs-1 scroll-mbe-1"
+    ],
+    "expected": "scroll-m-0 scroll-mbs-1 scroll-mbe-1"
+  },
+  {
+    "name": "tailwind-css-versions:253",
+    "args": [
+      "scroll-mbs-1 scroll-mbe-1 scroll-m-0"
+    ],
+    "expected": "scroll-m-0"
+  },
+  {
+    "name": "tailwind-css-versions:255",
+    "args": [
+      "scroll-py-1 scroll-pbs-2 scroll-pbe-3"
+    ],
+    "expected": "scroll-py-1 scroll-pbs-2 scroll-pbe-3"
+  },
+  {
+    "name": "tailwind-css-versions:258",
+    "args": [
+      "scroll-my-1 scroll-mbs-2 scroll-mbe-3"
+    ],
+    "expected": "scroll-my-1 scroll-mbs-2 scroll-mbe-3"
+  },
+  {
+    "name": "tailwind-css-versions:264",
+    "args": [
+      "border-bs-1 border-bs-2"
+    ],
+    "expected": "border-bs-2"
+  },
+  {
+    "name": "tailwind-css-versions:265",
+    "args": [
+      "border-be-1 border-be-2"
+    ],
+    "expected": "border-be-2"
+  },
+  {
+    "name": "tailwind-css-versions:266",
+    "args": [
+      "border-bs-red border-bs-blue"
+    ],
+    "expected": "border-bs-blue"
+  },
+  {
+    "name": "tailwind-css-versions:267",
+    "args": [
+      "border-be-red border-be-blue"
+    ],
+    "expected": "border-be-blue"
+  },
+  {
+    "name": "tailwind-css-versions:269",
+    "args": [
+      "border-2 border-bs-4 border-be-6"
+    ],
+    "expected": "border-2 border-bs-4 border-be-6"
+  },
+  {
+    "name": "tailwind-css-versions:270",
+    "args": [
+      "border-bs-4 border-be-6 border-2"
+    ],
+    "expected": "border-2"
+  },
+  {
+    "name": "tailwind-css-versions:271",
+    "args": [
+      "border-red border-bs-blue border-be-green"
+    ],
+    "expected": "border-red border-bs-blue border-be-green"
+  },
+  {
+    "name": "tailwind-css-versions:274",
+    "args": [
+      "border-bs-blue border-be-green border-red"
+    ],
+    "expected": "border-red"
+  },
+  {
+    "name": "tailwind-css-versions:276",
+    "args": [
+      "border-y-2 border-bs-4 border-be-6"
+    ],
+    "expected": "border-y-2 border-bs-4 border-be-6"
+  },
+  {
+    "name": "tailwind-css-versions:277",
+    "args": [
+      "border-t-2 border-bs-4 border-b-6 border-be-8"
+    ],
+    "expected": "border-t-2 border-bs-4 border-b-6 border-be-8"
+  },
+  {
+    "name": "tailwind-css-versions:280",
+    "args": [
+      "border-y-red border-bs-blue border-be-green"
+    ],
+    "expected": "border-y-red border-bs-blue border-be-green"
+  },
+  {
+    "name": "tailwind-css-versions:286",
+    "args": [
+      "inline-1/2 inline-3/4"
+    ],
+    "expected": "inline-3/4"
+  },
+  {
+    "name": "tailwind-css-versions:287",
+    "args": [
+      "block-1/2 block-3/4"
+    ],
+    "expected": "block-3/4"
+  },
+  {
+    "name": "tailwind-css-versions:288",
+    "args": [
+      "min-inline-auto min-inline-full"
+    ],
+    "expected": "min-inline-full"
+  },
+  {
+    "name": "tailwind-css-versions:289",
+    "args": [
+      "max-inline-none max-inline-10"
+    ],
+    "expected": "max-inline-10"
+  },
+  {
+    "name": "tailwind-css-versions:290",
+    "args": [
+      "min-block-auto min-block-lh min-block-10"
+    ],
+    "expected": "min-block-10"
+  },
+  {
+    "name": "tailwind-css-versions:291",
+    "args": [
+      "max-block-none max-block-lh max-block-10"
+    ],
+    "expected": "max-block-10"
+  },
+  {
+    "name": "tailwind-css-versions:292",
+    "args": [
+      "inline-2xl inline-3xl"
+    ],
+    "expected": "inline-3xl"
+  },
+  {
+    "name": "tailwind-css-versions:293",
+    "args": [
+      "min-inline-xs min-inline-1/2"
+    ],
+    "expected": "min-inline-1/2"
+  },
+  {
+    "name": "tailwind-css-versions:294",
+    "args": [
+      "max-inline-svw max-inline-xl"
+    ],
+    "expected": "max-inline-xl"
+  },
+  {
+    "name": "tailwind-css-versions:296",
+    "args": [
+      "w-10 inline-20"
+    ],
+    "expected": "w-10 inline-20"
+  },
+  {
+    "name": "tailwind-css-versions:297",
+    "args": [
+      "h-10 block-20"
+    ],
+    "expected": "h-10 block-20"
+  },
+  {
+    "name": "tailwind-css-versions:298",
+    "args": [
+      "size-10 inline-20 block-30"
+    ],
+    "expected": "size-10 inline-20 block-30"
+  },
+  {
+    "name": "tailwind-css-versions:299",
+    "args": [
+      "min-w-10 min-inline-20"
+    ],
+    "expected": "min-w-10 min-inline-20"
+  },
+  {
+    "name": "tailwind-css-versions:300",
+    "args": [
+      "max-h-10 max-block-20"
+    ],
+    "expected": "max-h-10 max-block-20"
+  },
+  {
+    "name": "tailwind-css-versions:304",
+    "args": [
+      "font-features-[\"smcp\"] font-features-[\"onum\"]"
+    ],
+    "expected": "font-features-[\"onum\"]"
+  },
+  {
+    "name": "tailwind-css-versions:305",
+    "args": [
+      "font-features-[var(--font-features)] font-features-[\"liga\",\"dlig\"]"
+    ],
+    "expected": "font-features-[\"liga\",\"dlig\"]"
+  },
+  {
+    "name": "tailwind-css-versions:308",
+    "args": [
+      "tabular-nums font-features-[\"smcp\"]"
+    ],
+    "expected": "tabular-nums font-features-[\"smcp\"]"
+  },
+  {
+    "name": "tailwind-css-versions:311",
+    "args": [
+      "font-features-[\"smcp\"] normal-nums"
+    ],
+    "expected": "font-features-[\"smcp\"] normal-nums"
+  },
+  {
+    "name": "tailwind-css-versions:312",
+    "args": [
+      "font-sans font-features-[\"smcp\"]"
+    ],
+    "expected": "font-sans font-features-[\"smcp\"]"
+  },
+  {
+    "name": "tailwind-css-versions:316",
+    "args": [
+      "aspect-8/11 aspect-8.5/11"
+    ],
+    "expected": "aspect-8.5/11"
+  },
+  {
+    "name": "tailwind-css-versions:317",
+    "args": [
+      "w-8/11 w-8.5/11"
+    ],
+    "expected": "w-8.5/11"
+  },
+  {
+    "name": "tailwind-css-versions:318",
+    "args": [
+      "inset-1/2 inset-1.25/2.5"
+    ],
+    "expected": "inset-1.25/2.5"
+  },
+  {
+    "name": "tailwind-css-versions:322",
+    "args": [
+      "scrollbar-auto scrollbar-thin scrollbar-none"
+    ],
+    "expected": "scrollbar-none"
+  },
+  {
+    "name": "tailwind-css-versions:323",
+    "args": [
+      "scrollbar-gutter-auto scrollbar-gutter-stable scrollbar-gutter-both"
+    ],
+    "expected": "scrollbar-gutter-both"
+  },
+  {
+    "name": "tailwind-css-versions:327",
+    "args": [
+      "scrollbar-thumb-red-500 scrollbar-thumb-blue-500"
+    ],
+    "expected": "scrollbar-thumb-blue-500"
+  },
+  {
+    "name": "tailwind-css-versions:330",
+    "args": [
+      "scrollbar-thumb-red-500 scrollbar-thumb-red-500/50"
+    ],
+    "expected": "scrollbar-thumb-red-500/50"
+  },
+  {
+    "name": "tailwind-css-versions:333",
+    "args": [
+      "scrollbar-thumb-[#0088cc] scrollbar-thumb-(--thumb-color)"
+    ],
+    "expected": "scrollbar-thumb-(--thumb-color)"
+  },
+  {
+    "name": "tailwind-css-versions:337",
+    "args": [
+      "scrollbar-track-red-500 scrollbar-track-blue-500"
+    ],
+    "expected": "scrollbar-track-blue-500"
+  },
+  {
+    "name": "tailwind-css-versions:340",
+    "args": [
+      "scrollbar-track-red-500 scrollbar-track-[color:var(--track-color)]"
+    ],
+    "expected": "scrollbar-track-[color:var(--track-color)]"
+  },
+  {
+    "name": "tailwind-css-versions:344",
+    "args": [
+      "scrollbar-thin scrollbar-thumb-red-500 scrollbar-track-blue-500"
+    ],
+    "expected": "scrollbar-thin scrollbar-thumb-red-500 scrollbar-track-blue-500"
+  },
+  {
+    "name": "tailwind-css-versions:350",
+    "args": [
+      "@container @container-normal @container-size"
+    ],
+    "expected": "@container-size"
+  },
+  {
+    "name": "tailwind-css-versions:351",
+    "args": [
+      "@container-[inline-size] @container-(--container-type)"
+    ],
+    "expected": "@container-(--container-type)"
+  },
+  {
+    "name": "tailwind-css-versions:355",
+    "args": [
+      "@container @container-size/sidebar"
+    ],
+    "expected": "@container-size/sidebar"
+  },
+  {
+    "name": "tailwind-css-versions:356",
+    "args": [
+      "@container-normal @container-size/sidebar"
+    ],
+    "expected": "@container-size/sidebar"
+  },
+  {
+    "name": "tailwind-css-versions:357",
+    "args": [
+      "@container-size/sidebar @container"
+    ],
+    "expected": "@container-size/sidebar @container"
+  },
+  {
+    "name": "tailwind-css-versions:360",
+    "args": [
+      "@container/sidebar @container-normal"
+    ],
+    "expected": "@container/sidebar @container-normal"
+  },
+  {
+    "name": "tailwind-css-versions:364",
+    "args": [
+      "@container/sidebar @container-normal/sidebar @container-size/content"
+    ],
+    "expected": "@container-size/content"
+  },
+  {
+    "name": "tailwind-css-versions:367",
+    "args": [
+      "@container/sidebar @container-normal/content @container-size"
+    ],
+    "expected": "@container-normal/content @container-size"
+  },
+  {
+    "name": "tailwind-css-versions:370",
+    "args": [
+      "@container-size @container/sidebar"
+    ],
+    "expected": "@container/sidebar"
+  },
+  {
+    "name": "tailwind-css-versions:372",
+    "args": [
+      "@container-size/[sidebar] @container-normal/(--container-name)"
+    ],
+    "expected": "@container-normal/(--container-name)"
+  },
+  {
+    "name": "tailwind-css-versions:375",
+    "args": [
+      "hover:@container hover:@container-size/sidebar"
+    ],
+    "expected": "hover:@container-size/sidebar"
+  },
+  {
+    "name": "tailwind-css-versions:378",
+    "args": [
+      "hover:@container-size/sidebar hover:@container"
+    ],
+    "expected": "hover:@container-size/sidebar hover:@container"
+  },
+  {
+    "name": "tailwind-css-versions:381",
+    "args": [
+      "@container! @container-size/sidebar!"
+    ],
+    "expected": "@container-size/sidebar!"
+  },
+  {
+    "name": "tailwind-css-versions:382",
+    "args": [
+      "@container-size/sidebar! @container!"
+    ],
+    "expected": "@container-size/sidebar! @container!"
+  },
+  {
+    "name": "tailwind-css-versions:386",
+    "args": [
+      "@container-foo/sidebar @container-size/sidebar"
+    ],
+    "expected": "@container-foo/sidebar @container-size/sidebar"
+  },
+  {
+    "name": "tailwind-css-versions:392",
+    "args": [
+      "zoom-50 zoom-100"
+    ],
+    "expected": "zoom-100"
+  },
+  {
+    "name": "tailwind-css-versions:393",
+    "args": [
+      "zoom-100 zoom-[var(--zoom)]"
+    ],
+    "expected": "zoom-[var(--zoom)]"
+  },
+  {
+    "name": "tailwind-css-versions:394",
+    "args": [
+      "zoom-[1.5] zoom-(--zoom)"
+    ],
+    "expected": "zoom-(--zoom)"
+  },
+  {
+    "name": "tailwind-css-versions:395",
+    "args": [
+      "zoom-50 scale-125"
+    ],
+    "expected": "zoom-50 scale-125"
+  },
+  {
+    "name": "tailwind-css-versions:399",
+    "args": [
+      "tab-2 tab-8"
+    ],
+    "expected": "tab-8"
+  },
+  {
+    "name": "tailwind-css-versions:400",
+    "args": [
+      "tab-8 tab-[12px]"
+    ],
+    "expected": "tab-[12px]"
+  },
+  {
+    "name": "tailwind-css-versions:401",
+    "args": [
+      "tab-[3] tab-(--tab-size)"
+    ],
+    "expected": "tab-(--tab-size)"
+  },
+  {
+    "name": "tailwind-css-versions:402",
+    "args": [
+      "tab-4 tabular-nums"
+    ],
+    "expected": "tab-4 tabular-nums"
+  },
+  {
+    "name": "tw-merge:6",
+    "args": [
+      "mix-blend-normal mix-blend-multiply"
+    ],
+    "expected": "mix-blend-multiply"
+  },
+  {
+    "name": "tw-merge:7",
+    "args": [
+      "h-10 h-min"
+    ],
+    "expected": "h-min"
+  },
+  {
+    "name": "tw-merge:8",
+    "args": [
+      "stroke-black stroke-1"
+    ],
+    "expected": "stroke-black stroke-1"
+  },
+  {
+    "name": "tw-merge:9",
+    "args": [
+      "stroke-2 stroke-[3]"
+    ],
+    "expected": "stroke-[3]"
+  },
+  {
+    "name": "tw-merge:10",
+    "args": [
+      "outline-black outline-1"
+    ],
+    "expected": "outline-black outline-1"
+  },
+  {
+    "name": "tw-merge:11",
+    "args": [
+      "grayscale-0 grayscale-[50%]"
+    ],
+    "expected": "grayscale-[50%]"
+  },
+  {
+    "name": "tw-merge:12",
+    "args": [
+      "grow grow-[2]"
+    ],
+    "expected": "grow-[2]"
+  },
+  {
+    "name": "tw-merge:13",
+    "args": [
+      "grow",
+      [
+        null,
+        false,
+        [
+          [
+            "grow-[2]"
+          ]
+        ]
+      ]
+    ],
+    "expected": "grow-[2]"
+  },
+  {
+    "name": "wonky-inputs:6",
+    "args": [
+      " block"
+    ],
+    "expected": "block"
+  },
+  {
+    "name": "wonky-inputs:7",
+    "args": [
+      "block "
+    ],
+    "expected": "block"
+  },
+  {
+    "name": "wonky-inputs:8",
+    "args": [
+      " block "
+    ],
+    "expected": "block"
+  },
+  {
+    "name": "wonky-inputs:9",
+    "args": [
+      " block px-2 py-4 "
+    ],
+    "expected": "block px-2 py-4"
+  },
+  {
+    "name": "wonky-inputs:10",
+    "args": [
+      " block px-2",
+      " ",
+      " py-4 "
+    ],
+    "expected": "block px-2 py-4"
+  },
+  {
+    "name": "wonky-inputs:11",
+    "args": [
+      "block\npx-2"
+    ],
+    "expected": "block px-2"
+  },
+  {
+    "name": "wonky-inputs:12",
+    "args": [
+      "\nblock\npx-2\n"
+    ],
+    "expected": "block px-2"
+  },
+  {
+    "name": "wonky-inputs:13",
+    "args": [
+      " block\n \n px-2 \n py-4 "
+    ],
+    "expected": "block px-2 py-4"
+  },
+  {
+    "name": "wonky-inputs:14",
+    "args": [
+      "\r block\n\r \n px-2 \n py-4 "
+    ],
+    "expected": "block px-2 py-4"
+  }
+]

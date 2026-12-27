@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tailored/Tailored.csproj" />
+    <Project Path="src/Tailored.DependencyInjection/Tailored.DependencyInjection.csproj" />
+    <Project Path="src/Tailored.Analyzers/Tailored.Analyzers.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tailored.Tests/Tailored.Tests.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Tailored.Benchmarks/Tailored.Benchmarks.csproj" />
+  </Folder>
+</Solution>

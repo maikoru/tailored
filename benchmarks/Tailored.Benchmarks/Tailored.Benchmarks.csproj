@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- BenchmarkDotNet 0.15.x does not know the net11.0 moniker yet; the measured library is
+         identical on both TFMs. Switch this to net11.0 when BenchmarkDotNet supports it. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <ProjectReference Include="..\..\src\Tailored\Tailored.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(TargetNetVersions)</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <LangVersion>latest</LangVersion>
+    <!-- Tests assert merge results verbatim; keep warnings-as-errors from the root props. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <ProjectReference Include="..\..\src\Tailored\Tailored.csproj" />
+    <ProjectReference Include="..\..\src\Tailored.DependencyInjection\Tailored.DependencyInjection.csproj" />
+    <ProjectReference Include="..\..\src\Tailored.Analyzers\Tailored.Analyzers.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Data\upstream-cases.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
