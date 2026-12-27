@@ -1,0 +1,44 @@
+name: Bug report
+description: Merge result, builder, DI or analyzer misbehaves
+labels: [bug]
+body:
+  - type: input
+    id: tailored-version
+    attributes:
+      label: Tailored version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: upstream-version
+    attributes:
+      label: tailwind-merge version (merge-engine bugs)
+      description: >-
+        This port targets tailwind-merge 3.7.1. A Tailor.Merge result that differs from upstream
+        twMerge is a bug here — show both outputs below (see CONTRIBUTING).
+      placeholder: "3.7.1"
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: Exact class strings and configuration (Tailor.Extend, theme imports, options).
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: >-
+        What Tailor.Merge / MergeOver / the builders produce, and upstream twMerge(...) output too
+        when the two disagree.
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What you expected, and why — a config rule, docs/limitations.md, upstream behavior.
+    validations:
+      required: true

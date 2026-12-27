@@ -1,0 +1,23 @@
+name: Feature request
+description: New API, analyzer rule or tooling
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Merge-engine behavior changes belong [upstream](https://github.com/dcastil/tailwind-merge)
+        first — see CONTRIBUTING. Project-specific behavior is usually expressible today in your own
+        `Tailor.Extend(...)` configuration.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: API sketch, or example inputs with the output you expect.
+    validations:
+      required: true

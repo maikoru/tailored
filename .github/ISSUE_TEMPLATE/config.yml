@@ -1,0 +1,7 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Engine behavior proposals
+    url: https://github.com/dcastil/tailwind-merge/issues
+    about: >-
+      Propose changes to what Tailor.Merge should resolve upstream first;
+      this repo tracks tailwind-merge behavior.
