@@ -4,10 +4,7 @@
 # it is deliberately the only tier a feature branch can trigger: the heavy
 # suites belong to main and to tags (ci-full), not to review traffic.
 #
-# Usage: materialize with update-preset.ps1, which substitutes the OS and
-# TEST_CMD placeholders at materialization with this repo's runner and
-# light-tier test command; the preset-check drift gate then pins the result
-# to the commit recorded in preset.json.
+# This is Tailored's own CI workflow; verify.ps1 runs the same gates locally.
 name: CI (light)
 
 on:
@@ -18,9 +15,7 @@ permissions:
 
 jobs:
   build:
-    # Even the cheapest tier keeps its runner a parameter: which OS a repo's
-    # tests honestly pass on is that repo's own call, and adopting a preset
-    # re-weights pipelines — it must not also move a repo between platforms.
+    # Same OS as the full tier so local and CI results match.
     runs-on: 'windows-latest'
     steps:
       - uses: actions/checkout@v4

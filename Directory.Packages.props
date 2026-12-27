@@ -1,13 +1,21 @@
 <Project>
-  <!-- Shared analyzer/tool versions come from the vendored preset copy,
-       imported before any item so CPM sees them first. -->
-  <Import Project="preset/build/Preset.PackageVersions.props" />
-
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Release tooling: computes the version from git tags at build time. -->
+    <PackageVersion Include="MinVer" Version="8.0.0" />
+
+    <!-- Analyzer pack; PrivateAssets="all" in Directory.Build.props keeps all
+         of these out of the published package graph. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.357" />
+    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="CSharpier.MsBuild" Version="1.4.3" />
+    <PackageVersion Include="AsyncFixer" Version="2.1.0" />
+
     <!-- Tailored.Analyzers -->
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
     <!-- Tailored.DependencyInjection -->

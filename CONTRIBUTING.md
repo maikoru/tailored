@@ -133,7 +133,7 @@ git switch -c hotfix/1.0.1 v1.0.0    # branch from the released tag
 The workflow builds, tests, packs, publishes the three packages plus symbol packages to NuGet,
 and creates a GitHub release carrying the `.nupkg`/`.snupkg` files as assets. Untagged commits
 build as prereleases (e.g. `0.0.0-alpha.0.N`) and never publish; the `<Version>` scan in
-`release.ps1` and the preset drift gate keep versions tag-driven only.
+`release.ps1` keeps versions tag-driven only.
 
 ### Writing the release notes
 
@@ -148,9 +148,9 @@ how to migrate — the changelog's `Changed`/`Added` headings carry the rest.
 ## Pull requests
 
 - One change per pull request, with tests.
-- Run `./verify.ps1` before review. A pull request triggers the light CI tier — format check,
-  Release build, tests — which `./verify.ps1` reproduces, plus the preset drift gate and the
-  CodeQL scan; no heavier build or test tier runs before merge.
+- Run `./verify.ps1` before review. A pull request triggers the light CI tier - format check,
+  Release build, tests - which `./verify.ps1` reproduces, plus the CodeQL scan; no heavier build
+  or test tier runs before merge.
 - The full tier (the same build and tests plus pack and a reviewable artifact drop) runs on
   `main`, `release/**` and `hotfix/**` pushes and `v*` tags; compute belongs after merge, not
   before review. Pushes to feature branches trigger no CI.

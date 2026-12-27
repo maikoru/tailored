@@ -4,12 +4,10 @@
 # Tags only: a version becomes real when it is tagged, and the tag hands off
 # to human approval (the environment below) — no branch event may publish.
 #
-# Usage: materialize with update-preset.ps1, which substitutes the OS,
-# RELEASE_ENV and NUGET_ACCOUNT_VAR placeholders at materialization (the
-# publish job's runner, the environment name in repo Settings and the
-# repository variable holding the NuGet owner account). The preset-check drift
-# gate pins the result; set the environment up first or every release waits on
-# a reviewer that does not exist.
+# Publishing runs in the `release` environment with required reviewers; set that
+# environment up first (repo Settings) and define the repository variable
+# NUGET_ACCOUNT with the NuGet owner account, or every release waits on a
+# reviewer that does not exist.
 
 name: Release
 

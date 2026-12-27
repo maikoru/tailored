@@ -3,16 +3,69 @@
     <!-- .NET versions the library and tests target. Building net11.0 requires the .NET 11 SDK (see global.json). -->
     <TargetNetVersions>net10.0;net11.0</TargetNetVersions>
 
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Style and analyzer findings are findings, not suggestions to ignore:
+         a warning that survives review becomes an error at the next build. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- IDE style rules in .editorconfig gate the build, not just the editor.
+         Severities there stay at :suggestion unless an explicit
+         dotnet_diagnostic.IDExxxx.severity promotes them; the ones promoted to
+         error mark conventions the codebase already follows 100%, so a
+         failure means a new file drifted, not that cleanup is owed. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- The released version is computed from the latest git tag
+         (v1.0.0 -> 1.0.0) by MinVer (referenced below); project files never
+         carry a hardcoded version. -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+
+    <!-- Source Link (built into the SDK): links symbols to the exact commit on GitHub. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'"
+      >true</ContinuousIntegrationBuild>
+
     <Authors>MaiKoru contributors</Authors>
     <Copyright>Copyright (c) 2026 MaiKoru contributors</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/Maikoru/Tailored</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/Maikoru/Tailored</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/MaiKoru/Tailored</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/MaiKoru/Tailored</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
-  <!-- Shared build settings live in the vendored preset copy: analyzers,
-       MinVer, Source Link and the formatter gate are stated there with their
-       reasons, and docs/PRESET.md maps them to their gates. -->
-  <Import Project="preset/build/Preset.Build.props" />
+  <PropertyGroup Label="Formatting">
+    <!-- CSharpier owns layout; it runs on build in Release and CI. Debug skips
+         it so local builds and hot reload stay fast and files format from the
+         editor instead. The width is pinned in .csharpierrc.json;
+         src/Tailored/DefaultConfig.cs is excluded in .csharpierignore because
+         the port tool owns that file's layout. -->
+    <CSharpier_Bypass Condition="'$(CSharpier_Bypass)' == '' and '$(Configuration)' != 'Release'"
+      >true</CSharpier_Bypass>
+  </PropertyGroup>
+
+  <ItemGroup Label="Analyzers">
+    <!-- Adopted after measured trials: every package below found real issues
+         in this codebase; severities are triaged in .editorconfig with a
+         rationale per rule. PrivateAssets="all" is explicit on each item so
+         no analyzer ever leaks as a package dependency of the published
+         libraries. Roslynator.CodeFixes is deliberately absent: IDE-only
+         fixers, zero build signal. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" PrivateAssets="all" />
+    <PackageReference Include="SonarAnalyzer.CSharp" PrivateAssets="all" />
+    <PackageReference Include="Meziantou.Analyzer" PrivateAssets="all" />
+    <PackageReference Include="Roslynator.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="AsyncFixer" PrivateAssets="all" />
+    <PackageReference Include="CSharpier.MsBuild" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Build-time only: sets Version from git tags for every project; not a package dependency. -->
+    <PackageReference Include="MinVer" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

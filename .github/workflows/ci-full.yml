@@ -3,10 +3,8 @@
 # release tags, which people install, plus release/** and hotfix/** pushes so the QA branch runs the same gates. Feature-branch pushes trigger nothing
 # here on purpose: compute belongs after merge, not before review.
 #
-# Usage: materialize with update-preset.ps1, which substitutes the OS, TEST_CMD
-# and PACK_CMD placeholders at materialization; PACK_CMD is expected to emit
-# the .nupkg and .snupkg files under artifacts/, which the upload step drops as
-# a reviewable per-run artifact. The release workflow is what publishes.
+# The pack command emits the .nupkg and .snupkg files under artifacts/, which the
+# upload step keeps as a reviewable per-run artifact. The release workflow is what publishes.
 name: CI (full)
 
 on:
