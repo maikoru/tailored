@@ -10,6 +10,8 @@ version, or a major one if upstream's merge results change in a breaking way.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
 Engine: tailwind-merge 3.7.1.
 
 ### Added
