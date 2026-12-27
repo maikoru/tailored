@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(TargetNetVersions)</TargetFrameworks>
+    <RootNamespace>Tailored</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+
+    <PackageId>Tailored.DependencyInjection</PackageId>
+    <Description>Dependency-injection integration for Tailored: register a configured merger as a singleton in Blazor and other Microsoft.Extensions.DependencyInjection apps.</Description>
+    <PackageTags>tailwind;tailwindcss;css;classnames;merge;blazor;dependency-injection</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>logo.png</PackageIcon>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\assets\logo.png" Pack="true" PackagePath="\" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <ProjectReference Include="..\Tailored\Tailored.csproj" />
+  </ItemGroup>
+</Project>
